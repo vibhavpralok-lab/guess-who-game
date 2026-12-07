@@ -1,0 +1,902 @@
+[
+  {
+    "id": "c001",
+    "franchise": "The Walking Dead",
+    "name": "Rick Grimes",
+    "imageType": "tv",
+    "portrayedBy": "Andrew Lincoln",
+    "imageUrl": "https://i.guim.co.uk/img/media/3979a0d8742f5d429a1f58b80abc2b12eb17e19a/0_146_1417_850/master/1417.jpg?auto=format&fit=crop&height=1200&quality=85&s=b29d37884909298f12158dce5521a44e&width=1200",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c002",
+    "franchise": "The Walking Dead",
+    "name": "Daryl Dixon",
+    "imageType": "tv",
+    "portrayedBy": "Norman Reedus",
+    "imageUrl": "https://img.europapress.es/fotoweb/fotonoticia_20150129104400-15011168599_1200.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c003",
+    "franchise": "The Walking Dead",
+    "name": "Negan",
+    "imageType": "tv",
+    "portrayedBy": "Jeffrey Dean Morgan",
+    "imageUrl": "https://vignette.wikia.nocookie.net/thewalkingdead/images/f/ff/DIq6GJuVYAAc0Sz.jpg/revision/latest?cb=20171012012315&path-prefix=es",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c004",
+    "franchise": "The Walking Dead",
+    "name": "Michonne",
+    "imageType": "tv",
+    "portrayedBy": "Danai Gurira",
+    "imageUrl": "https://vignette.wikia.nocookie.net/thewalkingdead/images/b/b5/22279804_1592693474125341_8114449540279193261_n.jpg/revision/latest?cb=20171012012402&path-prefix=es",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c005",
+    "franchise": "The Walking Dead",
+    "name": "The Governor",
+    "imageType": "tv",
+    "portrayedBy": "David Morrissey",
+    "imageUrl": "https://twdwebsite.weebly.com/uploads/4/7/9/5/47954761/8605219_orig.jpeg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c006",
+    "franchise": "Avatar",
+    "name": "Jake Sully",
+    "imageType": "movie",
+    "portrayedBy": "Sam Worthington",
+    "imageUrl": "https://i.pinimg.com/736x/f5/33/a2/f533a2b9883b245790dce0aa992c5869.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c007",
+    "franchise": "Avatar",
+    "name": "Neytiri",
+    "imageType": "movie",
+    "portrayedBy": "Zoe Saldaña",
+    "imageUrl": "https://p3-sdbk2-media.byteimg.com/tos-cn-i-xv4ileqgde/32af1ebac05f482fb6b8f47c4d0fd776~tplv-xv4ileqgde-resize-w%3A720.image",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c008",
+    "franchise": "Avatar",
+    "name": "Miles Quaritch",
+    "imageType": "movie",
+    "portrayedBy": "Stephen Lang",
+    "imageUrl": "https://i.pinimg.com/736x/73/14/51/731451d25f1f26e722d9e678516d242d.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c009",
+    "franchise": "Avatar",
+    "name": "Kiri",
+    "imageType": "movie",
+    "portrayedBy": "Sigourney Weaver",
+    "imageUrl": "https://static.wikia.nocookie.net/disney/images/3/33/Kiri_Infobox.jpg/revision/latest?cb=20220701173106",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c010",
+    "franchise": "Avatar",
+    "name": "Lo'ak Sully",
+    "imageType": "movie",
+    "portrayedBy": "Britain Dalton",
+    "imageUrl": "https://i.pinimg.com/originals/15/e1/32/15e132cd4a505389ccde546127ca0574.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c011",
+    "franchise": "Pirates of the Caribbean",
+    "name": "Jack Sparrow",
+    "imageType": "movie",
+    "portrayedBy": "Johnny Depp",
+    "imageUrl": "https://lumiere-a.akamaihd.net/v1/images/e12c6b042ba46e43697492be6bce82e81409abd7.jpeg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c012",
+    "franchise": "Pirates of the Caribbean",
+    "name": "Hector Barbossa",
+    "imageType": "movie",
+    "portrayedBy": "Geoffrey Rush",
+    "imageUrl": "https://pbs.twimg.com/profile_images/91011630/barbossa_shoot01.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c013",
+    "franchise": "Pirates of the Caribbean",
+    "name": "Will Turner",
+    "imageType": "movie",
+    "portrayedBy": "Orlando Bloom",
+    "imageUrl": "https://lumiere-a.akamaihd.net/v1/images/open-uri20150422-20810-nfwbfe_0f39b2c9.jpeg?region=0%2C0%2C450%2C450",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c014",
+    "franchise": "Pirates of the Caribbean",
+    "name": "Davy Jones",
+    "imageType": "movie",
+    "portrayedBy": "Bill Nighy",
+    "imageUrl": "https://d2b3nx20irvy44.cloudfront.net/images/aeff5fc7-5796-43de-b9ea-b9b8697ad1e5.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c015",
+    "franchise": "Pirates of the Caribbean",
+    "name": "Elizabeth Swann",
+    "imageType": "movie",
+    "portrayedBy": "Keira Knightley",
+    "imageUrl": "https://s2-monet.glbimg.com/ocviJddNbJm36iNnxTDu6S15ld4%3D/0x0%3A982x576/984x0/smart/filters%3Astrip_icc%28%29/i.s3.glbimg.com/v1/AUTH_e7c91519bbbb4fadb4e509085746275d/internal_photos/bs/2024/u/E/H5Hw7BTY29dpKDBrVUXA/captura-de-tela-2024-11-26-as-07.25.17.png",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c016",
+    "franchise": "The Vampire Diaries",
+    "name": "Damon Salvatore",
+    "imageType": "tv",
+    "portrayedBy": "Ian Somerhalder",
+    "imageUrl": "https://media3.popsugar-assets.com/files/2016/02/06/081/n/1922283/4c83fca0_edit_img_image_34798691_1449609300.preview/i/Damon-Salvatore-GIFs-From-Vampire-Diaries.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c017",
+    "franchise": "The Vampire Diaries",
+    "name": "Stefan Salvatore",
+    "imageType": "tv",
+    "portrayedBy": "Paul Wesley",
+    "imageUrl": "https://wallpapertag.com/wallpaper/full/b/9/1/650399-stefan-salvatore-wallpapers-1920x1200-for-windows.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c018",
+    "franchise": "The Vampire Diaries",
+    "name": "Klaus Mikaelson",
+    "imageType": "tv",
+    "portrayedBy": "Joseph Morgan",
+    "imageUrl": "https://i.pinimg.com/originals/c0/3c/e6/c03ce639750f5bcbfc22d8ef05dae61d.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c019",
+    "franchise": "The Vampire Diaries",
+    "name": "Katherine Pierce",
+    "imageType": "tv",
+    "portrayedBy": "Nina Dobrev",
+    "imageUrl": "https://i.pinimg.com/originals/e2/47/0f/e2470f4aa04b6a45e9d363d71c3e03af.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c020",
+    "franchise": "The Vampire Diaries",
+    "name": "Bonnie Bennett",
+    "imageType": "tv",
+    "portrayedBy": "Kat Graham",
+    "imageUrl": "https://hips.hearstapps.com/digitalspyuk.cdnds.net/12/37/ustv_vampire_diaries_s4_characters_3.jpg?resize=980%3A%2A",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c021",
+    "franchise": "Harry Potter",
+    "name": "Harry Potter",
+    "imageType": "movie",
+    "portrayedBy": "Daniel Radcliffe",
+    "imageUrl": "https://www.irishtimes.com/resizer/v2/J6Z3IRMWMVPOYYHUCN2CPPLG3M.jpg?auth=3dd1ee7ee66ed1cdfc9dd6f24a56e602a90b737e1a587acec070e568aaf9daf2&height=1600&smart=true&width=1600",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c022",
+    "franchise": "Harry Potter",
+    "name": "Hermione Granger",
+    "imageType": "movie",
+    "portrayedBy": "Emma Watson",
+    "imageUrl": "https://i.pinimg.com/750x/cc/25/94/cc259481cf5ab8f4fa3462f5603f613a.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c023",
+    "franchise": "Harry Potter",
+    "name": "Severus Snape",
+    "imageType": "movie",
+    "portrayedBy": "Alan Rickman",
+    "imageUrl": "https://pbs.twimg.com/media/Gd_mOfBWMAAQRr1.png",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c024",
+    "franchise": "Harry Potter",
+    "name": "Lord Voldemort",
+    "imageType": "movie",
+    "portrayedBy": "Ralph Fiennes",
+    "imageUrl": "https://hips.hearstapps.com/digitalspyuk.cdnds.net/18/03/1516016506-vhp.jpg?crop=0.598xw%3A1.00xh%3B0.254xw%2C0&resize=640%3A%2A",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c025",
+    "franchise": "Harry Potter",
+    "name": "Draco Malfoy",
+    "imageType": "movie",
+    "portrayedBy": "Tom Felton",
+    "imageUrl": "https://www.arageek.com/_next/image?q=75&url=https%3A%2F%2Fcdn.arageek.com%2Fmagazine%2F2018%2F09%2F1486736412766-e1536481604269.jpg&w=3840",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c026",
+    "franchise": "The 100",
+    "name": "Clarke Griffin",
+    "imageType": "tv",
+    "portrayedBy": "Eliza Taylor",
+    "imageUrl": "https://www.dramaqueen.com.tw/images/video_photo/2016/2016120716423624101f869026277969ccb771b6227115b2a.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c027",
+    "franchise": "The 100",
+    "name": "Bellamy Blake",
+    "imageType": "tv",
+    "portrayedBy": "Bob Morley",
+    "imageUrl": "https://pbs.twimg.com/media/EFF5fQ9X4AA5Hzo.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c028",
+    "franchise": "The 100",
+    "name": "Octavia Blake",
+    "imageType": "tv",
+    "portrayedBy": "Marie Avgeropoulos",
+    "imageUrl": "https://www.serieously.com/app/uploads/2021/04/octavia.jpg?fit=cover&height=432&width=768",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c029",
+    "franchise": "The 100",
+    "name": "John Murphy",
+    "imageType": "tv",
+    "portrayedBy": "Richard Harmon",
+    "imageUrl": "https://vignette.wikia.nocookie.net/thehundred/images/2/2b/Murphy_610_crop.jpg/revision/latest?cb=20190712010658",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c030",
+    "franchise": "The 100",
+    "name": "Lexa",
+    "imageType": "tv",
+    "portrayedBy": "Alycia Debnam-Carey",
+    "imageUrl": "https://i.pinimg.com/originals/fc/5a/7d/fc5a7dd87b07453af480cc73cf8a9aed.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c031",
+    "franchise": "Gossip Girl",
+    "name": "Blair Waldorf",
+    "imageType": "tv",
+    "portrayedBy": "Leighton Meester",
+    "imageUrl": "https://mb.web.sapo.io/95606f377710de701977a78f4aaad881002860a6.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c032",
+    "franchise": "Gossip Girl",
+    "name": "Chuck Bass",
+    "imageType": "tv",
+    "portrayedBy": "Ed Westwick",
+    "imageUrl": "https://media.vogue.fr/photos/61b874ba1b82c8606c5f2347/1%3A1/w_926%2Ch_926%2Cc_limit/Copyright%20FR_tmdb.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c033",
+    "franchise": "Gossip Girl",
+    "name": "Serena van der Woodsen",
+    "imageType": "tv",
+    "portrayedBy": "Blake Lively",
+    "imageUrl": "https://i.pinimg.com/originals/cd/1d/c3/cd1dc34e9372e03daca11e24594529be.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c034",
+    "franchise": "Gossip Girl",
+    "name": "Dan Humphrey",
+    "imageType": "tv",
+    "portrayedBy": "Penn Badgley",
+    "imageUrl": "https://i0.wp.com/thenerddaily.com/wp-content/uploads/2019/02/Dan-Humphrey-Gossip-Girl.jpg?fit=1000%2C742&ssl=1",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c035",
+    "franchise": "Gossip Girl",
+    "name": "Georgina Sparks",
+    "imageType": "tv",
+    "portrayedBy": "Michelle Trachtenberg",
+    "imageUrl": "https://s.yimg.com/ny/api/res/1.2/SpwTxM.wKQwPalt23qxOYA--/YXBwaWQ9aGlnaGxhbmRlcjt3PTY0MDtoPTQyNw--/https%3A/media.zenfs.com/en/aol_entertainment_weekly_articles_368/8a68c66671e79a479490d0f316c809e5",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c036",
+    "franchise": "Pretty Little Liars",
+    "name": "Alison DiLaurentis",
+    "imageType": "tv",
+    "portrayedBy": "Sasha Pieterse",
+    "imageUrl": "https://i.pinimg.com/originals/05/b8/45/05b845339c00cc8a36c25ec34ccb9443.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c037",
+    "franchise": "Pretty Little Liars",
+    "name": "Spencer Hastings",
+    "imageType": "tv",
+    "portrayedBy": "Troian Bellisario",
+    "imageUrl": "https://pll.hypnoweb.net/photo/185/galerie/persos/vcswluwefpw.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c038",
+    "franchise": "Pretty Little Liars",
+    "name": "Mona Vanderwaal",
+    "imageType": "tv",
+    "portrayedBy": "Janel Parrish",
+    "imageUrl": "https://assets.teenvogue.com/photos/59d0be95b800414c6fb49620/1%3A1/w_1996%2Ch_1996%2Cc_limit/GettyImages-145222219.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c039",
+    "franchise": "Pretty Little Liars",
+    "name": "Aria Montgomery",
+    "imageType": "tv",
+    "portrayedBy": "Lucy Hale",
+    "imageUrl": "https://www.nacionflix.com/__export/1756311653484/sites/debate/img/2025/08/27/pretty_little_liars.jpg_423682103.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c040",
+    "franchise": "Pretty Little Liars",
+    "name": "Hanna Marin",
+    "imageType": "tv",
+    "portrayedBy": "Ashley Benson",
+    "imageUrl": "https://i.pinimg.com/originals/a5/a7/91/a5a79145ad149002164d1b86d61af18c.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c041",
+    "franchise": "Avengers (MCU)",
+    "name": "Tony Stark / Iron Man",
+    "imageType": "movie",
+    "portrayedBy": "Robert Downey Jr.",
+    "imageUrl": "https://lumiere-a.akamaihd.net/v1/images/th_avengers-iw_12450_12452_12450_12531_12510_12531_ad67ee83.jpeg?region=0%2C0%2C800%2C800",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c042",
+    "franchise": "Avengers (MCU)",
+    "name": "Steve Rogers / Captain America",
+    "imageType": "movie",
+    "portrayedBy": "Chris Evans",
+    "imageUrl": "https://i.pinimg.com/originals/93/93/ce/9393ceede9790f70a5c19a2a14065cfa.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c043",
+    "franchise": "Avengers (MCU)",
+    "name": "Thor",
+    "imageType": "movie",
+    "portrayedBy": "Chris Hemsworth",
+    "imageUrl": "https://i.pinimg.com/originals/f1/30/d3/f130d351bc4f528a61fe5b81380bad59.png",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c044",
+    "franchise": "Avengers (MCU)",
+    "name": "Loki",
+    "imageType": "movie",
+    "portrayedBy": "Tom Hiddleston",
+    "imageUrl": "https://m.economictimes.com/thumb/height-450%2Cwidth-600%2Cimgsize-50744%2Cmsid-104947899/loki.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c045",
+    "franchise": "Avengers (MCU)",
+    "name": "Thanos",
+    "imageType": "movie",
+    "portrayedBy": "Josh Brolin",
+    "imageUrl": "https://cdn.marvel.com/content/2x/online_char_avengehonor_series_thanos_v3_lg.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c046",
+    "franchise": "The Hunger Games",
+    "name": "Katniss Everdeen",
+    "imageType": "movie",
+    "portrayedBy": "Jennifer Lawrence",
+    "imageUrl": "https://www.xtrafondos.com/wallpapers/vertical/jennifer-lawrence-como-katniss-441.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c047",
+    "franchise": "The Hunger Games",
+    "name": "Peeta Mellark",
+    "imageType": "movie",
+    "portrayedBy": "Josh Hutcherson",
+    "imageUrl": "https://mx.web.img3.acsta.net/newsv7/20/11/13/19/21/33631970.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c048",
+    "franchise": "The Hunger Games",
+    "name": "Finnick Odair",
+    "imageType": "movie",
+    "portrayedBy": "Sam Claflin",
+    "imageUrl": "https://townsquare.media/site/442/files/2014/11/Finnick-630x420.jpg?q=75&w=980",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c049",
+    "franchise": "The Hunger Games",
+    "name": "Johanna Mason",
+    "imageType": "movie",
+    "portrayedBy": "Jena Malone",
+    "imageUrl": "https://p2.trrsf.com/image/fget/cf/1200/1200/middle/images.terra.com/2023/03/01/2135516932-jena-malone-hunger-games.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c050",
+    "franchise": "The Hunger Games",
+    "name": "President Coriolanus Snow",
+    "imageType": "movie",
+    "portrayedBy": "Donald Sutherland",
+    "imageUrl": "https://cdn.quotesgram.com/img/82/50/472363428-Snowpro.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c051",
+    "franchise": "Frozen",
+    "name": "Elsa",
+    "imageType": "movie",
+    "portrayedBy": "Idina Menzel",
+    "imageUrl": "https://goatwars.imgix.net/contender-2611-2026-02-08-17-33-21-elsa-frozen.webp",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c052",
+    "franchise": "Frozen",
+    "name": "Anna",
+    "imageType": "movie",
+    "portrayedBy": "Kristen Bell",
+    "imageUrl": "https://lumiere-a.akamaihd.net/v1/images/ct_frozen_anna_18466_6775584b_520ae44b.jpeg?region=60%2C0%2C480%2C600",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c053",
+    "franchise": "Frozen",
+    "name": "Olaf",
+    "imageType": "movie",
+    "portrayedBy": "Josh Gad",
+    "imageUrl": "https://img.lum.dolimg.com/v1/images/191a0ea89f78d30cbc7acc07cb17d996372458c6.jpeg?region=0%2C0%2C450%2C450",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c054",
+    "franchise": "Frozen",
+    "name": "Kristoff",
+    "imageType": "movie",
+    "portrayedBy": "Jonathan Groff",
+    "imageUrl": "https://i.pinimg.com/474x/c2/5c/e2/c25ce2e96ea378010d81d26505d03a10.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c055",
+    "franchise": "Frozen",
+    "name": "Hans",
+    "imageType": "movie",
+    "portrayedBy": "Santino Fontana",
+    "imageUrl": "https://lumiere-a.akamaihd.net/v1/images/hans_b8ee32e0.jpeg?region=0%2C0%2C450%2C450",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c056",
+    "franchise": "How to Train Your Dragon",
+    "name": "Hiccup Haddock",
+    "imageType": "movie",
+    "portrayedBy": "Jay Baruchel",
+    "imageUrl": "https://i.pinimg.com/736x/d6/0c/33/d60c339dcee46e3bbf255487135bfcd5.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c057",
+    "franchise": "How to Train Your Dragon",
+    "name": "Toothless",
+    "imageType": "movie",
+    "portrayedBy": "",
+    "imageUrl": "https://pngimg.com/uploads/night_fury/night_fury_PNG1.png",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c058",
+    "franchise": "How to Train Your Dragon",
+    "name": "Astrid Hofferson",
+    "imageType": "movie",
+    "portrayedBy": "America Ferrera",
+    "imageUrl": "https://shapes.inc/_next/image?q=75&url=https%3A%2F%2Fsxhodsrixg8meuri.public.blob.vercel-storage.com%2Ffandom-lore%2Fcharacters%2Fhow-to-train-your-dragon%2Fastrid-hofferson-33cfb0e9b766.jpg&w=128",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c059",
+    "franchise": "How to Train Your Dragon",
+    "name": "Light Fury",
+    "imageType": "movie",
+    "portrayedBy": "",
+    "imageUrl": "https://favim.com/pd/s11/orig/7/788/7884/78848/como-treina-do-seu-drago-metadinha-fria-da-luz-Favim.com-7884831.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c060",
+    "franchise": "How to Train Your Dragon",
+    "name": "Drago Bludvist",
+    "imageType": "movie",
+    "portrayedBy": "Djimon Hounsou",
+    "imageUrl": "https://sxhodsrixg8meuri.public.blob.vercel-storage.com/fandom-lore/characters/how-to-train-your-dragon-franchise/drago-bludvist-8a341bb88c45.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c061",
+    "franchise": "Coraline",
+    "name": "Coraline Jones",
+    "imageType": "movie",
+    "portrayedBy": "Dakota Fanning",
+    "imageUrl": "https://zefirka.club/uploads/posts/2022-12/1671255990_87-zefirka-club-p-koralina-v-strane-koshmarov-oboi-na-telefo-92.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c062",
+    "franchise": "Coraline",
+    "name": "The Other Mother (Beldam)",
+    "imageType": "movie",
+    "portrayedBy": "Teri Hatcher",
+    "imageUrl": "https://images.squarespace-cdn.com/content/v1/6694a24218bdf755d977ebd3/1721123081676-BPLYSMII6RXZ5WWKYUXH/Screenshot%2B2024-07-16%2Bat%2B7.44.14%E2%80%AFPM.png",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c063",
+    "franchise": "Coraline",
+    "name": "The Cat",
+    "imageType": "movie",
+    "portrayedBy": "Keith David",
+    "imageUrl": "https://www.slashfilm.com/img/gallery/coraline-ending-explained/what-the-ending-of-coraline-could-mean-for-the-franchise-1686613695.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c064",
+    "franchise": "Coraline",
+    "name": "Wybie Lovat",
+    "imageType": "movie",
+    "portrayedBy": "Robert Bailey Jr.",
+    "imageUrl": "https://pbs.twimg.com/media/FBb9hIUXMAIpG4H.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c065",
+    "franchise": "Coraline",
+    "name": "The Other Father",
+    "imageType": "movie",
+    "portrayedBy": "John Hodgman",
+    "imageUrl": "https://i.pinimg.com/736x/83/73/a2/8373a2675c290d512bbc5ce08cdb4d26.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c066",
+    "franchise": "The Dark Knight Trilogy",
+    "name": "Bruce Wayne / Batman",
+    "imageType": "movie",
+    "portrayedBy": "Christian Bale",
+    "imageUrl": "https://images.prismic.io/batman-escape/Z1bE0ZbqstJ98N7H_christian-bale-bruce-wayne.webp?auto=format%2Ccompress",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c067",
+    "franchise": "The Dark Knight Trilogy",
+    "name": "The Joker",
+    "imageType": "movie",
+    "portrayedBy": "Heath Ledger",
+    "imageUrl": "https://klike.net/uploads/posts/2020-01/1579335937_1.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c068",
+    "franchise": "The Dark Knight Trilogy",
+    "name": "Bane",
+    "imageType": "movie",
+    "portrayedBy": "Tom Hardy",
+    "imageUrl": "https://ilarge.lisimg.com/image/5280712/1000full-bane.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c069",
+    "franchise": "The Dark Knight Trilogy",
+    "name": "Harvey Dent / Two-Face",
+    "imageType": "movie",
+    "portrayedBy": "Aaron Eckhart",
+    "imageUrl": "https://conteudo.imguol.com.br/c/entretenimento/1b/2020/10/20/harvey-dent-e-o-duas-caras-vilao-do-filme-batman-o-cavaleiro-das-trevas-1603241839634_v2_4x3.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c070",
+    "franchise": "The Dark Knight Trilogy",
+    "name": "Alfred Pennyworth",
+    "imageType": "movie",
+    "portrayedBy": "Michael Caine",
+    "imageUrl": "https://img.buzzfeed.com/buzzfeed-static/static/2022-07/20/21/asset/9c62930e1740/sub-buzz-5817-1658350966-24.jpg?crop=876%3A593%3B1442%2C109&downsize=900%3A%2A&output-format=auto&output-quality=auto",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c071",
+    "franchise": "Vikings",
+    "name": "Ragnar Lothbrok",
+    "imageType": "tv",
+    "portrayedBy": "Travis Fimmel",
+    "imageUrl": "https://i.pinimg.com/1200x/80/5c/b6/805cb6fedbf4c8077b3f57d386346a3b.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c072",
+    "franchise": "Vikings",
+    "name": "Lagertha",
+    "imageType": "tv",
+    "portrayedBy": "Katheryn Winnick",
+    "imageUrl": "https://i.pinimg.com/736x/4f/53/d1/4f53d166f64d6f87fc737845b91db497.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c073",
+    "franchise": "Vikings",
+    "name": "Floki",
+    "imageType": "tv",
+    "portrayedBy": "Gustaf Skarsgård",
+    "imageUrl": "https://www.hypnoweb.net/photo/235/480/ok/36-langedu74.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c074",
+    "franchise": "Vikings",
+    "name": "Ivar the Boneless",
+    "imageType": "tv",
+    "portrayedBy": "Alex Høgh Andersen",
+    "imageUrl": "https://i.pinimg.com/originals/d3/58/4f/d3584f1ee2f805277a2796aba5c13427.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c075",
+    "franchise": "Vikings",
+    "name": "Bjorn Ironside",
+    "imageType": "tv",
+    "portrayedBy": "Alexander Ludwig",
+    "imageUrl": "https://images.everyeye.it/img-notizie/vikings-chi-bjorn-fiancodiferro-vera-storia-figlio-ragnar-lothbrok-v3-474829.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c076",
+    "franchise": "Peaky Blinders",
+    "name": "Thomas Shelby",
+    "imageType": "tv",
+    "portrayedBy": "Cillian Murphy",
+    "imageUrl": "https://m.media-amazon.com/images/M/MV5BZTViZWU4NDctYzkyYS00MGQ5LWI5NWItNDQ2NzYyZGNiMDg0XkEyXkFqcGc%40._V1_.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c077",
+    "franchise": "Peaky Blinders",
+    "name": "Arthur Shelby",
+    "imageType": "tv",
+    "portrayedBy": "Paul Anderson",
+    "imageUrl": "https://vader.news/__export/1610422892757/sites/gadgets/img/2021/01/12/arthur_shelby_-_peaky_blinders.jpg_522314038.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c078",
+    "franchise": "Peaky Blinders",
+    "name": "Polly Gray",
+    "imageType": "tv",
+    "portrayedBy": "Helen McCrory",
+    "imageUrl": "https://static.independent.co.uk/s3fs-public/thumbnails/image/2016/04/20/16/helen-mccrory.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c079",
+    "franchise": "Peaky Blinders",
+    "name": "Alfie Solomons",
+    "imageType": "tv",
+    "portrayedBy": "Tom Hardy",
+    "imageUrl": "https://i.pinimg.com/736x/84/40/8e/84408e0b475d424a69551d981b801142.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c080",
+    "franchise": "Peaky Blinders",
+    "name": "Grace Shelby",
+    "imageType": "tv",
+    "portrayedBy": "Annabelle Wallis",
+    "imageUrl": "https://fr.web.img6.acsta.net/newsv7/19/10/09/15/09/29550450.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c081",
+    "franchise": "Prison Break",
+    "name": "Michael Scofield",
+    "imageType": "tv",
+    "portrayedBy": "Wentworth Miller",
+    "imageUrl": "https://i.pinimg.com/originals/ae/ca/1c/aeca1cc7b309bae106f5934d2a75f772.jpg?nii=t",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c082",
+    "franchise": "Prison Break",
+    "name": "Lincoln Burrows",
+    "imageType": "tv",
+    "portrayedBy": "Dominic Purcell",
+    "imageUrl": "https://res.cloudinary.com/jerrick/image/upload/v1635827406/6180becee0e598001e2d88b3.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c083",
+    "franchise": "Prison Break",
+    "name": "Theodore 'T-Bag' Bagwell",
+    "imageType": "tv",
+    "portrayedBy": "Robert Knepper",
+    "imageUrl": "https://i.pinimg.com/originals/8f/08/93/8f0893352352d0faa190cd1a9850992a.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c084",
+    "franchise": "Prison Break",
+    "name": "Sara Tancredi",
+    "imageType": "tv",
+    "portrayedBy": "Sarah Wayne Callies",
+    "imageUrl": "https://i.ibb.co/hxsS0Ddw/Prison-Break-2005-S01-E03-Cell-Test-o-00-26-29-00002.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c085",
+    "franchise": "Prison Break",
+    "name": "Alexander Mahone",
+    "imageType": "tv",
+    "portrayedBy": "William Fichtner",
+    "imageUrl": "https://i.pinimg.com/736x/53/83/6d/53836dd941d99ee66f43f8c608640288.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c086",
+    "franchise": "Kung Fu Panda",
+    "name": "Po",
+    "imageType": "movie",
+    "portrayedBy": "Jack Black",
+    "imageUrl": "https://p7.itc.cn/images01/20210720/abad2946b74b4639850709cd16988802.png",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c087",
+    "franchise": "Kung Fu Panda",
+    "name": "Tigress",
+    "imageType": "movie",
+    "portrayedBy": "Angelina Jolie",
+    "imageUrl": "https://i.pinimg.com/564x/df/0a/ed/df0aeda35416509ef290f6221d4b03a1.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c088",
+    "franchise": "Kung Fu Panda",
+    "name": "Master Shifu",
+    "imageType": "movie",
+    "portrayedBy": "Dustin Hoffman",
+    "imageUrl": "https://pbs.twimg.com/profile_images/2382586274/Master-Shifu.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c089",
+    "franchise": "Kung Fu Panda",
+    "name": "Tai Lung",
+    "imageType": "movie",
+    "portrayedBy": "Ian McShane",
+    "imageUrl": "https://static.kinoafisha.info/upload/articles/827850388205.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c090",
+    "franchise": "Kung Fu Panda",
+    "name": "Lord Shen",
+    "imageType": "movie",
+    "portrayedBy": "Gary Oldman",
+    "imageUrl": "https://media.bizzmarkblog.com/2024/09/459379678_1224788832168326_7381986172448217007_n.jpeg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c091",
+    "franchise": "KGF",
+    "name": "Rocky Bhai",
+    "imageType": "movie",
+    "portrayedBy": "Yash",
+    "imageUrl": "https://assets.gqindia.com/photos/63ad91b0077099f5ab0d081d/master/w_1600%2Cc_limit/K.G.F-Chapter-2.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c092",
+    "franchise": "KGF",
+    "name": "Reena Desai",
+    "imageType": "movie",
+    "portrayedBy": "Srinidhi Shetty",
+    "imageUrl": "https://cdn.bollywoodmdb.com/fit-in/post/SSSKEMR_1649347213290.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c093",
+    "franchise": "KGF",
+    "name": "Garuda",
+    "imageType": "movie",
+    "portrayedBy": "Ramachandra Raju",
+    "imageUrl": "https://image.tmdb.org/t/p/original/kU1a4H8o1IQA25Lyq3cW70aufhT.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c094",
+    "franchise": "KGF",
+    "name": "Adheera",
+    "imageType": "movie",
+    "portrayedBy": "Sanjay Dutt",
+    "imageUrl": "https://media.tenor.com/7hejWHE16oEAAAAe/upar-ki-taraf-ghoorna-adheera.png",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c095",
+    "franchise": "KGF",
+    "name": "Vanaram",
+    "imageType": "movie",
+    "portrayedBy": "Ayyappa P. Sharma",
+    "imageUrl": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5b2a7de7-5c68-4e6e-8b03-6e1a95b226ea/dg0z0ps-90c8f8f8-a333-4a8c-b9a6-3fa9c0e55c75.jpg/v1/fill/w_800%2Ch_829%2Cq_75%2Cstrp/ayyappa_p__sharma_as_vanaram_in_kgf_by_towamatts_dg0z0ps-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9ODI5IiwicGF0aCI6Ii9mLzViMmE3ZGU3LTVjNjgtNGU2ZS04YjAzLTZlMWE5NWIyMjZlYS9kZzB6MHBzLTkwYzhmOGY4LWEzMzMtNGE4Yy1iOWE2LTNmYTljMGU1NWM3NS5qcGciLCJ3aWR0aCI6Ijw9ODAwIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmltYWdlLm9wZXJhdGlvbnMiXX0.Y9mkcNnanXcInq37fqVBeFqvQN3Fig7cOm_g4rgq3XE",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c096",
+    "franchise": "Real People",
+    "name": "Virat Kohli",
+    "imageType": "person",
+    "portrayedBy": "Virat Kohli",
+    "imageUrl": "https://documents.bcci.tv/resizedimageskirti/164_compress.png",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c097",
+    "franchise": "Real People",
+    "name": "Anushka Sharma",
+    "imageType": "person",
+    "portrayedBy": "Anushka Sharma",
+    "imageUrl": "https://i.dawn.com/large/2018/10/5bd57c3e4342c.png",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c098",
+    "franchise": "Fight Club",
+    "name": "Tyler Durden",
+    "imageType": "movie",
+    "portrayedBy": "Brad Pitt",
+    "imageUrl": "https://hips.hearstapps.com/hmg-prod/images/brad-pitt-el-club-de-la-lucha-66204d1a6ae57.jpg",
+    "imageSource": "External image source; see imageUrl"
+  },
+  {
+    "id": "c099",
+    "franchise": "Custom",
+    "name": "Mr.18",
+    "imageType": "anonymous",
+    "portrayedBy": "",
+    "imageUrl": "",
+    "imageSource": "Anonymous profile icon"
+  },
+  {
+    "id": "c100",
+    "franchise": "Custom",
+    "name": "Mrs.11711",
+    "imageType": "anonymous",
+    "portrayedBy": "",
+    "imageUrl": "",
+    "imageSource": "Anonymous profile icon"
+  }
+]
