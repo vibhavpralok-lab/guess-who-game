@@ -14,3 +14,37 @@
 .match-player.right{align-items:center;text-align:center}
 .match-pic{width:64px;height:64px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(145deg,#293b55,#121d2e);border:2px solid var(--gold);color:var(--gold);font:700 22px 'Playfair Display';margin-bottom:9px}
 @media(max-width:560px){.profile-preview{width:58px;height:58px;flex-basis:58px}.match-pic{width:52px;height:52px}.match-player{min-width:82px}.player-pic{width:40px;height:40px;flex-basis:40px}}
+.portrait-fallback{display:grid;place-items:center;width:100%;height:100%;color:#d8b36a;font:700 22px 'Playfair Display';background:linear-gradient(145deg,#26364d,#111a2a)}
+
+/* Online room and lobby additions */
+.room-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.join-panel{margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1)}
+.join-panel[hidden]{display:none}
+.join-panel .btn{width:100%;margin-top:10px}
+.compact{padding-bottom:10px}
+.lobby-panel{max-width:620px;text-align:center}
+.room-code-label,.chat-code{font-size:11px;letter-spacing:2px;color:var(--muted,#aaa);font-weight:800}
+.room-code{font-family:Georgia,serif;font-size:clamp(38px,10vw,62px);letter-spacing:9px;color:#d9b66e;font-weight:800;margin:8px 0 16px}
+.lobby-players{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0}
+.lobby-player{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid rgba(255,255,255,.12);border-radius:14px;text-align:left;min-width:0}
+.lobby-player>div:last-child{display:flex;flex-direction:column;gap:4px;min-width:0}
+.lobby-player small,.online-label{font-size:10px;letter-spacing:1.5px;color:#c5a96c;font-weight:800}
+.lobby-player b{overflow-wrap:anywhere}
+#enterGameBtn,#leaveRoomBtn{width:100%;margin-top:10px}
+.online-label{display:block;margin-top:5px;color:#7bd49b}
+.online-label.offline{color:#e6a16b}
+.chat-panel{margin:28px 0 18px;padding:20px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.035)}
+.chat-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.chat-messages{height:220px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px 12px}
+.chat-message{max-width:88%;align-self:flex-start;background:rgba(255,255,255,.08);padding:10px 13px;border-radius:12px 12px 12px 3px}
+.chat-message.mine{align-self:flex-end;background:rgba(194,157,91,.18);border-radius:12px 12px 3px 12px}
+.chat-message b{font-size:12px;color:#d8b979}
+.chat-message p{margin:4px 0 0;overflow-wrap:anywhere;font-size:14px}
+.chat-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.chat-actions .btn{font-size:11px;padding:9px 12px}
+@media(max-width:560px){
+ .room-actions{grid-template-columns:1fr}
+ .lobby-players{grid-template-columns:1fr}
+ .chat-compose{flex-direction:column}
+ .chat-compose .btn{width:100%}
+}

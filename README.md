@@ -1,41 +1,54 @@
-# Guess Who? — Standalone two-player edition
+# Guess Who? — Real-time online multiplayer
 
-This version is a static website. It does **not** use Firebase, a database, player accounts, or a live multiplayer connection. Each person opens the same public link on their own device and runs their own independent board. Players communicate questions, eliminations, and character reveals themselves.
+This version keeps the 100-character roster and adds online rooms. Firebase Realtime Database synchronizes room membership, readiness, presence and chat. GitHub Pages still hosts the website.
 
-## Files
+## Files to upload to GitHub
 
-- `index.html` — website layout
-- `style.css` — styling
-- `app.js` — game interactions (no backend)
-- `characters.json` — 100-character roster
+Upload every file in this ZIP directly to the repository root:
+- `index.html`
+- `style.css`
+- `app.js`
+- `characters.json`
+- `firebase-config.js`
+- `database.rules.json` (copy its contents into Firebase Database Rules)
+- `README.md`
 
-## Publish free with GitHub Pages
+## One-time Firebase setup
 
-1. Create a GitHub account at https://github.com/ if you do not already have one.
-2. Create a **public** repository, for example `guess-who-game`.
-3. Extract this ZIP on your device. Open the extracted folder.
-4. Upload the contents of this folder to the top level of the repository. Make sure `index.html`, `app.js`, `style.css`, and `characters.json` are at the repository root, not inside another nested folder.
-5. In the repository, open **Settings → Pages**.
-6. Under **Build and deployment**, choose **Deploy from a branch**.
-7. Select branch **main** and folder **/(root)**, then press **Save**.
-8. Wait for the deployment. GitHub Pages will show a public link in the Pages section, usually `https://YOUR-USERNAME.github.io/guess-who-game/`.
-9. Open the link on your phone, test the game, and send the same link to the other player.
+1. Open https://console.firebase.google.com/ and create a Firebase project.
+2. In Project settings > General, add a Web app. Register it with any nickname. Copy the Firebase config object.
+3. In Authentication > Sign-in method, enable **Anonymous** sign-in.
+4. In Build > Realtime Database, create a database. Choose a nearby European location if offered. Start in locked mode.
+5. Copy the database URL shown on the Realtime Database page.
+6. Open `firebase-config.js` and replace every `PASTE_...` placeholder with the matching values from your Firebase Web App config. Make sure `databaseURL` is exactly the URL shown for your database.
+7. In Realtime Database > Rules, replace the rules with the complete contents of `database.rules.json`, then Publish.
 
-Official GitHub guide: https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site
+The Firebase web config is intended to be included in a browser website. Do not put passwords, service-account keys, or private credentials in this file. The database rules protect private character picks so each player can read only their own secret pick.
 
-## How this version works
+## Publish / update with GitHub Pages
 
-- Each player selects their own name and profile picture, and enters the opponent's display name/profile picture.
-- Each player secretly chooses and locks a character on their own device.
-- Clicking a character after locking eliminates/restores it on that player's board.
-- Each player selects a final guess in the SNIPE selector. They ask the opponent to reveal their character, then confirm whether their guess was correct.
-- Nothing is synchronized between devices. The game relies on the players communicating and being honest.
+1. Open your existing public GitHub repository.
+2. Upload all files from this ZIP to the repository root, replacing the old files.
+3. Commit the changes.
+4. In Settings > Pages, use Deploy from a branch, `main`, `/(root)`.
+5. Wait for GitHub Pages to publish, then open the site link.
 
-## Current image limitation
+## How to play
 
-The roster has 100 character entries, but the `imageUrl` values are currently blank for most named characters. Those cards show initials/placeholders until verified image URLs are added. This package does not claim to include official film/series stills.
+1. Both players open the same website link.
+2. Each chooses their own profile picture and enters their own player name.
+3. One player selects **Host a room** and shares the six-character room code.
+4. The other selects **Join a room** and enters that code.
+5. The lobby shows both players. Both enter the board and secretly choose a character.
+6. Each secret pick is stored under that player's private Firebase path. The other player cannot read it.
+7. Once both picks are locked, the match is live. Each player eliminates/restores cards on their own board.
+8. Use the live room chat to ask and answer questions. A SNIPE message lets the opponent confirm whether the final guess was correct.
 
+## Important limitations
 
-## Character images
-
-The named character entries use individual external image URLs. Mr.18 and Mrs.11711 intentionally use anonymous icons. Images are hotlinked rather than bundled into this ZIP, so an internet connection is required and some source websites may occasionally block or change an image URL. The website retains its initials fallback if a remote image does not load.
+- Room creation, joining, lobby, readiness, presence and chat use Firebase Realtime Database.
+- Each player's elimination board is local to that device; eliminated cards are not mirrored to the opponent.
+- The SNIPE result is confirmed by the opponent, not automatically verified by a trusted server.
+- Anonymous Firebase sign-in means no account or password is required. Rooms are intended for two people with the code.
+- Old rooms are not automatically cleaned up. Do not share a room code publicly.
+- Character portraits are external image URLs. If a host blocks an image, the card shows initials instead.

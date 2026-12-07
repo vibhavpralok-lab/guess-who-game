@@ -9,46 +9,68 @@
 </head>
 <body>
 <div class="ambient"></div>
-<header class="topbar"><a class="brand" href="#"><span class="brand-mark">G</span><span>GUESS WHO<span class="brand-sub">CHARACTER SHOWDOWN</span></span></a><div class="top-status"><span class="live-dot"></span> TWO-PLAYER EDITION</div></header>
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">G</span><span>GUESS WHO<span class="brand-sub">CHARACTER SHOWDOWN</span></span></a><div class="top-status"><span class="live-dot"></span> ONLINE 1-V-1</div></header>
 <main>
 <section id="home" class="screen active">
-  <div class="hero"><div class="eyebrow">THE ULTIMATE CHARACTER SHOWDOWN</div><h1>Read the face.<br><em>Make your move.</em></h1><p class="muted hero-copy">A 1-v-1 character battle. Play on your own device, eliminate smartly, and take the shot when you're sure.</p></div>
+  <div class="hero"><div class="eyebrow">THE ULTIMATE CHARACTER SHOWDOWN</div><h1>Read the face.<br><em>Make your move.</em></h1><p class="muted hero-copy">Create a private room or join your opponent with a room code. Both players get their own secret pick and board.</p></div>
   <div class="home-panel">
-    <label>CHOOSE YOUR PROFILE PICTURE</label>
+    <label>YOUR PROFILE PICTURE</label>
     <div class="profile-picker">
       <div id="profilePreview" class="profile-preview"><span>?</span></div>
       <div class="profile-picker-fields">
         <select id="profileCharacter" aria-label="Choose your profile picture"></select>
-        <small>Your chosen character will appear beside your name on the match screen.</small>
+        <small>This picture and your name will be shown to your opponent.</small>
       </div>
     </div>
     <label for="playerName">YOUR PLAYER NAME</label><input id="playerName" maxlength="20" placeholder="Enter your name" autocomplete="nickname">
-    <label for="opponentNameInput" style="margin-top:18px">OPPONENT'S NAME</label><input id="opponentNameInput" maxlength="20" placeholder="Enter their name">
-    <label for="opponentCharacter" style="margin-top:18px">OPPONENT'S PROFILE PICTURE</label>
-    <div class="profile-picker"><div id="opponentPreview" class="profile-preview"><span>?</span></div><div class="profile-picker-fields"><select id="opponentCharacter" aria-label="Choose opponent profile picture"></select><small>Choose the profile picture they will use, or ask them which one they picked.</small></div></div>
-    <div class="home-actions"><button id="startBtn" class="btn btn-gold">Start game <span>↗</span></button></div>
+    <div class="room-actions">
+      <button id="hostBtn" class="btn btn-gold">Host a room <span>↗</span></button>
+      <button id="showJoinBtn" class="btn btn-outline">Join a room</button>
+    </div>
+    <div id="joinPanel" class="join-panel" hidden>
+      <label for="roomCodeInput">ROOM CODE</label>
+      <input id="roomCodeInput" maxlength="6" placeholder="ENTER 6-CHARACTER CODE" autocomplete="off">
+      <button id="joinBtn" class="btn btn-gold">Join match</button>
+    </div>
     <p id="homeMessage" class="message" aria-live="polite"></p>
   </div>
-  <div class="feature-row"><div><b>100</b><span>CHARACTERS</span></div><div><b>1 v 1</b><span>PRIVATE MATCH</span></div><div><b>ONE SHOT</b><span>SNIPE TO WIN</span></div></div>
+  <div class="feature-row"><div><b>100</b><span>CHARACTERS</span></div><div><b>PRIVATE</b><span>ROOM CODE</span></div><div><b>LIVE</b><span>1 V 1 MATCH</span></div></div>
 </section>
 <section id="lobby" class="screen">
-  <button class="back-link" id="leaveLobby">← Back</button><div class="eyebrow">MATCH SETUP</div><h2>You're <em>ready.</em></h2>
-  <div class="room-card"><div class="room-label">LOCAL GAME</div><div class="room-code">READY</div><p class="muted">Each player has their own independent board.</p></div>
-  <div class="players"><div class="player-slot"><div id="p1Pic" class="player-pic"><span>1</span></div><div class="player-details"><small>PLAYER ONE</small><b id="p1Name">Waiting…</b></div><span class="ready" id="p1Ready">HOST</span></div><div class="player-slot"><div id="p2Pic" class="player-pic"><span>2</span></div><div class="player-details"><small>PLAYER TWO</small><b id="p2Name">Waiting for opponent</b></div><span class="ready" id="p2Ready">OPEN</span></div></div>
-  <p id="lobbyMessage" class="message">You do not need a room code. Share the website link with your opponent.</p>
-  <button id="readyBtn" class="btn btn-gold full">Continue</button>
+  <div class="hero compact"><div class="eyebrow">PRIVATE MATCH</div><h1>Room <em>lobby.</em></h1><p class="muted">Share this code with exactly one opponent.</p></div>
+  <div class="home-panel lobby-panel">
+    <div class="room-code-label">YOUR ROOM CODE</div><div id="roomCodeDisplay" class="room-code">------</div>
+    <button id="copyCodeBtn" class="btn btn-outline">Copy room code</button>
+    <div class="lobby-players">
+      <div class="lobby-player"><div id="hostLobbyPic" class="match-pic"><span>?</span></div><div><small>HOST</small><b id="hostLobbyName">Waiting…</b></div></div>
+      <div class="lobby-player"><div id="guestLobbyPic" class="match-pic"><span>?</span></div><div><small>OPPONENT</small><b id="guestLobbyName">Waiting to join…</b></div></div>
+    </div>
+    <p id="lobbyStatus" class="message">Waiting for your opponent to join…</p>
+    <button id="enterGameBtn" class="btn btn-gold" disabled>Enter character board</button>
+    <button id="leaveRoomBtn" class="btn btn-outline">Leave room</button>
+  </div>
 </section>
 <section id="game" class="screen">
-  <div class="match-head"><div class="match-player"><div id="youPic" class="match-pic"><span>?</span></div><small>YOU</small><b id="youName">Player</b></div><div class="versus">V/S</div><div class="match-player right"><div id="opponentPic" class="match-pic"><span>?</span></div><small>OPPONENT</small><b id="opponentName">Opponent</b></div></div>
+  <div class="match-head"><div class="match-player"><div id="youPic" class="match-pic"><span>?</span></div><small>YOU</small><b id="youName">Player</b></div><div class="versus">V/S</div><div class="match-player right"><div id="opponentPic" class="match-pic"><span>?</span></div><small>OPPONENT</small><b id="opponentName">Waiting…</b><span id="opponentOnline" class="online-label">CONNECTING</span></div></div>
   <div class="game-toolbar"><div><div class="eyebrow">CHARACTER BOARD</div><h2>Find your <em>opponent.</em></h2></div><div class="toolbar-count"><b id="remainingCount">100</b><small>IN PLAY</small></div></div>
   <div id="pickPanel" class="pick-panel"><span>Choose your secret character, then lock it in.</span><button id="lockBtn" class="btn btn-gold" disabled>Lock in character</button></div>
+  <p id="readyStatus" class="message">Choose your secret character. Your opponent cannot see your pick.</p>
   <div class="board-tools"><input id="searchCharacters" placeholder="Search characters…" aria-label="Search characters"><select id="franchiseFilter"><option value="">All franchises</option></select><button id="resetBoard" class="btn btn-outline small">Reset board</button></div>
   <div id="characterGrid" class="character-grid"></div>
-  <div class="snipe-panel"><div style="flex:1"><div class="eyebrow">FEELING CONFIDENT?</div><b>Take your one shot.</b><p class="muted">Choose your final guess below, then ask your opponent to reveal their character.</p><select id="snipeGuessSelect" aria-label="Choose your final guess" style="width:100%;margin-top:10px"></select></div><button id="snipeBtn" class="btn btn-danger" disabled>⌁ SNIPE</button></div>
+  <div class="snipe-panel"><div style="flex:1"><div class="eyebrow">FEELING CONFIDENT?</div><b>Take your one shot.</b><p class="muted">Send your final guess to your opponent. They confirm whether it is correct.</p><select id="snipeGuessSelect" aria-label="Choose your final guess" style="width:100%;margin-top:10px"></select></div><button id="snipeBtn" class="btn btn-danger" disabled>⌁ SNIPE</button></div>
+  <section class="chat-panel">
+    <div class="chat-heading"><div><div class="eyebrow">LIVE ROOM</div><b>Match chat</b></div><span id="chatRoomCode" class="chat-code"></span></div>
+    <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+    <div class="chat-compose"><input id="chatInput" maxlength="240" placeholder="Ask a question or answer…"><button id="sendChatBtn" class="btn btn-gold">Send</button></div>
+  </section>
   <p id="gameMessage" class="message" aria-live="polite"></p>
 </section>
-<section id="result" class="screen result-screen"><div class="eyebrow">MATCH COMPLETE</div><div class="result-icon">✦</div><h1 id="resultTitle">VICTORY</h1><p id="resultText" class="muted"></p><div class="home-actions" style="max-width:420px;margin:24px auto"><button id="wonBtn" class="btn btn-gold">I guessed correctly</button><button id="lostBtn" class="btn btn-outline">I missed</button></div><button id="playAgain" class="btn btn-outline">Back to home</button></section>
+<section id="result" class="screen result-screen"><div class="eyebrow">MATCH UPDATE</div><div class="result-icon">✦</div><h1 id="resultTitle">SNIPE</h1><p id="resultText" class="muted"></p><div class="home-actions" style="max-width:420px;margin:24px auto"><button id="wonBtn" class="btn btn-gold">I guessed correctly</button><button id="lostBtn" class="btn btn-outline">I missed</button></div><button id="playAgain" class="btn btn-outline">Back to home</button></section>
 </main>
-<footer><span>GUESS WHO?</span><span>100 CHARACTERS · TWO INDEPENDENT BOARDS</span></footer>
-<script type="module" src="app.js"></script>
+<footer><span>GUESS WHO?</span><span>100 CHARACTERS · REAL-TIME PRIVATE ROOMS</span></footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
 </body></html>

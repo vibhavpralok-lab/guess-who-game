@@ -1,0 +1,38 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$code": {
+        "lobby": {
+          ".read": "auth != null",
+          ".write": "auth != null && ((!data.exists() && newData.child('hostUid').val() == auth.uid) || data.child('hostUid').val() == auth.uid || (data.child('guestUid').val() == null && newData.child('guestUid').val() == auth.uid && newData.child('hostUid').val() == data.child('hostUid').val()))"
+        },
+        "private": {
+          "$uid": {
+            ".read": "auth != null && auth.uid == $uid && (root.child('rooms').child($code).child('lobby').child('hostUid').val() == auth.uid || root.child('rooms').child($code).child('lobby').child('guestUid').val() == auth.uid)",
+            ".write": "auth != null && auth.uid == $uid && (root.child('rooms').child($code).child('lobby').child('hostUid').val() == auth.uid || root.child('rooms').child($code).child('lobby').child('guestUid').val() == auth.uid)"
+          }
+        },
+        "ready": {
+          ".read": "auth != null && (root.child('rooms').child($code).child('lobby').child('hostUid').val() == auth.uid || root.child('rooms').child($code).child('lobby').child('guestUid').val() == auth.uid)",
+          "$uid": {
+            ".write": "auth != null && auth.uid == $uid && (root.child('rooms').child($code).child('lobby').child('hostUid').val() == auth.uid || root.child('rooms').child($code).child('lobby').child('guestUid').val() == auth.uid)"
+          }
+        },
+        "presence": {
+          ".read": "auth != null && (root.child('rooms').child($code).child('lobby').child('hostUid').val() == auth.uid || root.child('rooms').child($code).child('lobby').child('guestUid').val() == auth.uid)",
+          "$uid": {
+            ".write": "auth != null && auth.uid == $uid && (root.child('rooms').child($code).child('lobby').child('hostUid').val() == auth.uid || root.child('rooms').child($code).child('lobby').child('guestUid').val() == auth.uid)"
+          }
+        },
+        "chat": {
+          ".read": "auth != null && (root.child('rooms').child($code).child('lobby').child('hostUid').val() == auth.uid || root.child('rooms').child($code).child('lobby').child('guestUid').val() == auth.uid)",
+          "$messageId": {
+            ".write": "auth != null && (root.child('rooms').child($code).child('lobby').child('hostUid').val() == auth.uid || root.child('rooms').child($code).child('lobby').child('guestUid').val() == auth.uid) && newData.child('senderUid').val() == auth.uid"
+          }
+        }
+      }
+    }
+  }
+}
