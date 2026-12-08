@@ -828,15 +828,6 @@
     "imageSource": "External image source; see imageUrl"
   },
   {
-    "id": "c093",
-    "franchise": "KGF",
-    "name": "Garuda",
-    "imageType": "movie",
-    "portrayedBy": "Ramachandra Raju",
-    "imageUrl": "https://image.tmdb.org/t/p/original/kU1a4H8o1IQA25Lyq3cW70aufhT.jpg",
-    "imageSource": "External image source; see imageUrl"
-  },
-  {
     "id": "c094",
     "franchise": "KGF",
     "name": "Adheera",
