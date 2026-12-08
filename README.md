@@ -1,6 +1,6 @@
 # Guess Who? — Real-time online multiplayer
 
-This version opens directly to the 100-character Guess Who board. Players are assigned to a shared live match in the background; no names, profile pictures, room codes, lobby, or manual joining are shown.
+This version opens directly to the 99-character Guess Who board. Players are assigned to a shared live match in the background; no names, profile pictures, room codes, lobby, or manual joining are shown.
 
 ## Files to upload to GitHub
 
@@ -36,13 +36,10 @@ The Firebase web config is intended to be included in a browser website. Do not 
 ## How to play
 
 1. Both players open the same website link.
-2. Each chooses their own profile picture and enters their own player name.
-3. One player selects **Host a room** and shares the six-character room code.
-4. The other selects **Join a room** and enters that code.
-5. The lobby shows both players. Both enter the board and secretly choose a character.
-6. Each secret pick is stored under that player's private Firebase path. The other player cannot read it.
-7. Once both picks are locked, the match is live. Each player eliminates/restores cards on their own board.
-8. Use the live room chat to ask and answer questions. A SNIPE message lets the opponent confirm whether the final guess was correct.
+2. Each player secretly chooses and locks one character.
+3. The board updates when either player joins; the opponent's online status is shown.
+4. Each player eliminates/restores cards on their own board.
+5. Use the live chat to ask and answer questions. A SNIPE message lets the opponent confirm whether the final guess was correct.
 
 ## Important limitations
 
