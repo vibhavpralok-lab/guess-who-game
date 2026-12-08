@@ -12,7 +12,7 @@
 <header class="topbar"><a class="brand" href="#"><span class="brand-mark">G</span><span>GUESS WHO<span class="brand-sub">CHARACTER SHOWDOWN</span></span></a><div class="top-status"><span class="live-dot"></span> ONLINE 1-V-1</div></header>
 <main>
 <section id="home" class="screen active">
-  <div class="hero"><div class="eyebrow">THE ULTIMATE CHARACTER SHOWDOWN</div><h1>Read the face.<br><em>Make your move.</em></h1><p class="muted hero-copy">Create a private room or join your opponent with a room code. Both players get their own secret pick and board.</p></div>
+  <div class="hero"><div class="eyebrow">THE ULTIMATE CHARACTER SHOWDOWN</div><h1>Read the face.<br><em>Make your move.</em></h1><p class="muted hero-copy">Enter the game and get automatically matched with the next available opponent.</p></div>
   <div class="home-panel">
     <label>YOUR PROFILE PICTURE</label>
     <div class="profile-picker">
@@ -24,8 +24,7 @@
     </div>
     <label for="playerName">YOUR PLAYER NAME</label><input id="playerName" maxlength="20" placeholder="Enter your name" autocomplete="nickname">
     <div class="room-actions">
-      <button id="hostBtn" class="btn btn-gold">Host a room <span>↗</span></button>
-      <button id="showJoinBtn" class="btn btn-outline">Join a room</button>
+      <button id="hostBtn" class="btn btn-gold">Find an opponent <span>↗</span></button>
     </div>
     <div id="joinPanel" class="join-panel" hidden>
       <label for="roomCodeInput">ROOM CODE</label>
@@ -34,19 +33,18 @@
     </div>
     <p id="homeMessage" class="message" aria-live="polite"></p>
   </div>
-  <div class="feature-row"><div><b>100</b><span>CHARACTERS</span></div><div><b>PRIVATE</b><span>ROOM CODE</span></div><div><b>LIVE</b><span>1 V 1 MATCH</span></div></div>
+  <div class="feature-row"><div><b>100</b><span>CHARACTERS</span></div><div><b>PRIVATE</b><span>AUTO MATCH</span></div><div><b>LIVE</b><span>1 V 1 MATCH</span></div></div>
 </section>
 <section id="lobby" class="screen">
-  <div class="hero compact"><div class="eyebrow">PRIVATE MATCH</div><h1>Room <em>lobby.</em></h1><p class="muted">Share this code with exactly one opponent.</p></div>
+  <div class="hero compact"><div class="eyebrow">PRIVATE MATCH</div><h1>Room <em>lobby.</em></h1><p class="muted">You will be taken into the game automatically when your opponent connects.</p></div>
   <div class="home-panel lobby-panel">
-    <div class="room-code-label">YOUR ROOM CODE</div><div id="roomCodeDisplay" class="room-code">------</div>
-    <button id="copyCodeBtn" class="btn btn-outline">Copy room code</button>
+    <div class="room-code-label">AUTOMATIC MATCHMAKING</div><div id="roomCodeDisplay" class="room-code">MATCHING…</div>
     <div class="lobby-players">
       <div class="lobby-player"><div id="hostLobbyPic" class="match-pic"><span>?</span></div><div><small>HOST</small><b id="hostLobbyName">Waiting…</b></div></div>
       <div class="lobby-player"><div id="guestLobbyPic" class="match-pic"><span>?</span></div><div><small>OPPONENT</small><b id="guestLobbyName">Waiting to join…</b></div></div>
     </div>
     <p id="lobbyStatus" class="message">Waiting for your opponent to join…</p>
-    <button id="enterGameBtn" class="btn btn-gold" disabled>Enter character board</button>
+    <button id="enterGameBtn" class="btn btn-gold" disabled>Loading match…</button>
     <button id="leaveRoomBtn" class="btn btn-outline">Leave room</button>
   </div>
 </section>
@@ -67,7 +65,7 @@
 </section>
 <section id="result" class="screen result-screen"><div class="eyebrow">MATCH UPDATE</div><div class="result-icon">✦</div><h1 id="resultTitle">SNIPE</h1><p id="resultText" class="muted"></p><div class="home-actions" style="max-width:420px;margin:24px auto"><button id="wonBtn" class="btn btn-gold">I guessed correctly</button><button id="lostBtn" class="btn btn-outline">I missed</button></div><button id="playAgain" class="btn btn-outline">Back to home</button></section>
 </main>
-<footer><span>GUESS WHO?</span><span>100 CHARACTERS · REAL-TIME PRIVATE ROOMS</span></footer>
+<footer><span>GUESS WHO?</span><span>100 CHARACTERS · REAL-TIME AUTOMATIC MATCHMAKING</span></footer>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
