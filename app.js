@@ -52,60 +52,97 @@ function detachListeners() {
   if (presenceRef) presenceRef.onDisconnect().cancel();
   lobbyListener = readyListener = chatListener = presenceListener = null; presenceRef = null;
 }
-async function hostRoom() {
+async function startMatchmaking() {
   if (!validSetup()) return;
   try {
     const db = await connectFirebase();
-    role = 'host';
-    let made = false;
-    for (let i=0;i<8;i++) {
-      roomCode = randomCode();
-      roomRef = db.ref('rooms/' + roomCode);
-      const initial = {hostUid:uid, hostName:playerName, hostProfile:profileCharacterId, guestUid:null, guestName:null, guestProfile:null, status:'waiting', createdAt:firebase.database.ServerValue.TIMESTAMP};
-      const result = await roomRef.child('lobby').transaction(current => current === null ? initial : undefined, undefined, false);
-      if (result.committed) { made = true; break; }
-    }
-    if (!made) throw new Error('Could not create a room. Please try again.');
-    await enterLobby(db);
-  } catch(e) { console.error(e); msg('homeMessage', e.message || 'Could not host a room.'); }
-}
-async function joinRoom() {
-  if (!validSetup()) return;
-  const code = $('roomCodeInput').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
-  if (code.length !== 6) { msg('homeMessage', 'Enter the 6-character room code.'); return; }
-  try {
-    const db = await connectFirebase();
-    roomCode = code; role = 'guest'; roomRef = db.ref('rooms/' + roomCode);
-    const snap = await roomRef.child('lobby').once('value');
-    if (!snap.exists()) throw new Error('Room not found. Check the code with the host.');
-    const data = snap.val();
-    if (data.status !== 'waiting' || data.guestUid) throw new Error('This room already has two players or has already started.');
-    const tx = await roomRef.child('lobby').transaction(current => {
-      if (!current || current.status !== 'waiting' || current.guestUid) return;
-      current.guestUid = uid; current.guestName = playerName; current.guestProfile = profileCharacterId; current.status = 'choosing';
-      return current;
+    msg('homeMessage', 'Connecting you to an opponent…');
+    const queueRef = db.ref('matchmaking/waiting');
+    const roomCandidate = randomCode();
+    const lobbyData = {
+      hostUid: uid, hostName: playerName, hostProfile: profileCharacterId,
+      guestUid: null, guestName: null, guestProfile: null,
+      status: 'waiting', createdAt: firebase.database.ServerValue.TIMESTAMP
+    };
+
+    // Create a private match internally; players never see or enter a room code.
+    const roomResult = await db.ref('rooms/' + roomCandidate + '/lobby')
+      .transaction(current => current === null ? lobbyData : undefined, undefined, false);
+    if (!roomResult.committed) throw new Error('Could not start matchmaking. Please refresh and try again.');
+
+    const queueResult = await queueRef.transaction(current => {
+      if (!current || !current.hostUid || current.hostUid === uid) {
+        return { hostUid: uid, roomCode: roomCandidate, createdAt: firebase.database.ServerValue.TIMESTAMP };
+      }
+      if (current.guestUid) return current;
+      return { ...current, guestUid: uid, guestName: playerName, guestProfile: profileCharacterId };
     }, undefined, false);
-    if (!tx.committed) throw new Error('Someone else joined this room first. Ask for a new code.');
-    await enterLobby(db);
-  } catch(e) { console.error(e); msg('homeMessage', e.message || 'Could not join this room.'); }
+
+    const queue = queueResult.snapshot.val();
+    if (queue && queue.hostUid === uid && queue.guestUid !== uid) {
+      // This player is waiting for the next person.
+      roomCode = roomCandidate;
+      role = 'host';
+      roomRef = db.ref('rooms/' + roomCode);
+      await enterLobby(db);
+      return;
+    }
+
+    if (queue && queue.guestUid === uid && queue.roomCode) {
+      // This player joined the person already waiting.
+      roomCode = queue.roomCode;
+      role = 'guest';
+      roomRef = db.ref('rooms/' + roomCode);
+      const joinResult = await roomRef.child('lobby').transaction(current => {
+        if (!current || current.status !== 'waiting' || current.guestUid) return;
+        current.guestUid = uid;
+        current.guestName = playerName;
+        current.guestProfile = profileCharacterId;
+        current.status = 'choosing';
+        return current;
+      }, undefined, false);
+      if (!joinResult.committed) throw new Error('Matchmaking could not complete. Please refresh and try again.');
+      await queueRef.transaction(current => current && current.guestUid === uid ? null : current, undefined, false);
+      await enterLobby(db);
+      return;
+    }
+
+    throw new Error('Could not find a match. Please refresh and try again.');
+  } catch (e) {
+    console.error(e);
+    msg('homeMessage', e.message || 'Could not connect to an opponent.');
+  }
+}
+function detachListeners() {
+  if (lobbyListener && roomRef) roomRef.child('lobby').off('value', lobbyListener);
+  if (readyListener && roomRef) roomRef.child('ready').off('value', readyListener);
+  if (chatListener && roomRef) roomRef.child('chat').off('child_added', chatListener);
+  if (presenceListener && roomRef) roomRef.child('presence').off('value', presenceListener);
+  if (presenceRef) presenceRef.onDisconnect().cancel();
+  lobbyListener = readyListener = chatListener = presenceListener = null; presenceRef = null;
 }
 async function enterLobby(db) {
   show('lobby');
-  $('roomCodeDisplay').textContent = roomCode;
+  $('roomCodeDisplay').textContent = 'AUTO-MATCH';
   $('enterGameBtn').disabled = true;
+  $('copyCodeBtn').hidden = true;
   presenceRef = roomRef.child('presence/' + uid);
   await presenceRef.onDisconnect().set(false);
   await presenceRef.set(true);
+  let entering = false;
   lobbyListener = roomRef.child('lobby').on('value', snap => {
-    if (!snap.exists()) { msg('lobbyStatus','This room no longer exists.'); return; }
+    if (!snap.exists()) { msg('lobbyStatus','Match no longer exists.'); return; }
     const l = snap.val();
-    $('hostLobbyName').textContent = l.hostName || 'Host';
-    $('guestLobbyName').textContent = l.guestName || 'Waiting to join…';
+    $('hostLobbyName').textContent = l.hostName || 'Player 1';
+    $('guestLobbyName').textContent = l.guestName || 'Waiting for opponent…';
     setPortrait('hostLobbyPic', profileCharacter(l.hostProfile));
     if (l.guestProfile) setPortrait('guestLobbyPic', profileCharacter(l.guestProfile));
     else $('guestLobbyPic').innerHTML = '<span>?</span>';
-    $('enterGameBtn').disabled = !(l.hostUid && l.guestUid);
-    msg('lobbyStatus', l.guestUid ? 'Both players are here. Enter the board and secretly lock in your character.' : 'Waiting for your opponent to join…');
+    msg('lobbyStatus', l.guestUid ? 'Opponent connected. Loading the game…' : 'Waiting for an opponent to join…');
+    if (l.hostUid && l.guestUid && !entering) {
+      entering = true;
+      setTimeout(() => enterGame(), 250);
+    }
   });
 }
 function enterGame() {
@@ -117,7 +154,7 @@ function enterGame() {
     opponentUid = role==='host' ? l.guestUid : l.hostUid;
     setPortrait('youPic', profileCharacter(profileCharacterId));
     setPortrait('opponentPic', profileCharacter(role==='host' ? l.guestProfile : l.hostProfile));
-    $('chatRoomCode').textContent = roomCode;
+    $('chatRoomCode').textContent = 'LIVE MATCH';
     $('lockBtn').disabled = true; $('snipeBtn').disabled = true;
     selected=null; locked=false; myEliminated={};
     $('lockBtn').textContent='Lock in character';
@@ -231,11 +268,11 @@ async function init() {
   [...new Set(characters.map(c=>c.franchise))].sort().forEach(f=>{const o=document.createElement('option');o.value=f;o.textContent=f;$('franchiseFilter').append(o);});
   $('profileCharacter').addEventListener('change',()=>{profileCharacterId=$('profileCharacter').value;setPortrait('profilePreview',profileCharacter(profileCharacterId));});
   updateProfiles();renderBoard();
-  $('hostBtn').onclick=hostRoom;
-  $('showJoinBtn').onclick=()=>{$('joinPanel').hidden=!$('joinPanel').hidden;};
-  $('joinBtn').onclick=joinRoom;
-  $('enterGameBtn').onclick=enterGame;
-  $('copyCodeBtn').onclick=async()=>{try{await navigator.clipboard.writeText(roomCode);msg('lobbyStatus','Room code copied. Send it to your opponent.');}catch(e){msg('lobbyStatus','Your room code is '+roomCode+'. Copy it manually.');}};
+  $('hostBtn').onclick=startMatchmaking;
+  $('showJoinBtn').hidden=true;
+  $('joinPanel').hidden=true;
+  $('enterGameBtn').hidden=true;
+  $('copyCodeBtn').hidden=true;
   $('leaveRoomBtn').onclick=leaveRoom;
   $('lockBtn').onclick=lockPick;
   $('snipeBtn').onclick=snipe;
