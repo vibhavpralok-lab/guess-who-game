@@ -819,33 +819,6 @@
     "imageSource": "External image source; see imageUrl"
   },
   {
-    "id": "c092",
-    "franchise": "KGF",
-    "name": "Reena Desai",
-    "imageType": "movie",
-    "portrayedBy": "Srinidhi Shetty",
-    "imageUrl": "https://cdn.bollywoodmdb.com/fit-in/post/SSSKEMR_1649347213290.jpg",
-    "imageSource": "External image source; see imageUrl"
-  },
-  {
-    "id": "c094",
-    "franchise": "KGF",
-    "name": "Adheera",
-    "imageType": "movie",
-    "portrayedBy": "Sanjay Dutt",
-    "imageUrl": "https://media.tenor.com/7hejWHE16oEAAAAe/upar-ki-taraf-ghoorna-adheera.png",
-    "imageSource": "External image source; see imageUrl"
-  },
-  {
-    "id": "c095",
-    "franchise": "KGF",
-    "name": "Vanaram",
-    "imageType": "movie",
-    "portrayedBy": "Ayyappa P. Sharma",
-    "imageUrl": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5b2a7de7-5c68-4e6e-8b03-6e1a95b226ea/dg0z0ps-90c8f8f8-a333-4a8c-b9a6-3fa9c0e55c75.jpg/v1/fill/w_800%2Ch_829%2Cq_75%2Cstrp/ayyappa_p__sharma_as_vanaram_in_kgf_by_towamatts_dg0z0ps-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9ODI5IiwicGF0aCI6Ii9mLzViMmE3ZGU3LTVjNjgtNGU2ZS04YjAzLTZlMWE5NWIyMjZlYS9kZzB6MHBzLTkwYzhmOGY4LWEzMzMtNGE4Yy1iOWE2LTNmYTljMGU1NWM3NS5qcGciLCJ3aWR0aCI6Ijw9ODAwIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmltYWdlLm9wZXJhdGlvbnMiXX0.Y9mkcNnanXcInq37fqVBeFqvQN3Fig7cOm_g4rgq3XE",
-    "imageSource": "External image source; see imageUrl"
-  },
-  {
     "id": "c096",
     "franchise": "Real People",
     "name": "Virat Kohli",
@@ -853,15 +826,6 @@
     "portrayedBy": "Virat Kohli",
     "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Virat_Kohli_portrait.jpg",
     "imageSource": "Wikimedia Commons: Virat Kohli portrait.jpg by Anand Anil, CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:Virat_Kohli_portrait.jpg)"
-  },
-  {
-    "id": "c097",
-    "franchise": "Real People",
-    "name": "Anushka Sharma",
-    "imageType": "person",
-    "portrayedBy": "Anushka Sharma",
-    "imageUrl": "https://i.dawn.com/large/2018/10/5bd57c3e4342c.png",
-    "imageSource": "External image source; see imageUrl"
   },
   {
     "id": "c098",
