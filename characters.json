@@ -889,5 +889,14 @@
     "portrayedBy": "Jason Segel (voice)",
     "imageUrl": "https://static.voicedub.ai/models/7fd7bf2d-5da3-4d99-a783-5570b0d801e4/7fd7bf2d-5da3-4d99-a783-5570b0d801e4.webp",
     "imageSource": "Vector character portrait image result."
+  },
+  {
+    "id": "c109",
+    "franchise": "Custom",
+    "name": "THE big red (king)",
+    "imageType": "person",
+    "portrayedBy": "",
+    "imageUrl": "./images/the-big-red-king.jpg",
+    "imageSource": "User-provided portrait"
   }
 ]
