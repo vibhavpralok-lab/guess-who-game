@@ -1,13 +1,13 @@
 let characters = [];
 let selected = null, locked = false, myEliminated = {};
-let playerName = '', profileCharacterId = 'c001', roomCode = '', uid = '', role = '', opponentUid = '';
-let roomRef = null, lobbyListener = null, readyListener = null, chatListener = null, presenceListener = null, presenceRef = null;
+let uid = '', role = '', opponentUid = '';
+let roomRef = null, readyListener = null, chatListener = null, presenceListener = null, presenceRef = null, lobbyListener = null;
+const GAME_ROOM = 'shared-match';
 const $ = id => document.getElementById(id);
-const show = id => { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); $(id).classList.add('active'); };
+const show = id => { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); if ($(id)) $(id).classList.add('active'); };
 const msg = (id, t) => { if ($(id)) $(id).textContent = t; };
-const cleanName = s => s.trim().slice(0, 20);
 function profileCharacter(id) { return characters.find(c => c.id === id) || characters[0]; }
-function initials(c) { return c.name.split(/\s+/).map(x => x[0]).slice(0, 2).join('').toUpperCase(); }
+function initials(c) { return c.name.split(/\\s+/).map(x => x[0]).slice(0, 2).join('').toUpperCase(); }
 function renderPortrait(el, c, card = false) {
   if (!el || !c) return;
   el.replaceChildren();
@@ -17,157 +17,90 @@ function renderPortrait(el, c, card = false) {
   const img = document.createElement('img'); img.src = c.imageUrl; img.alt = c.name; img.loading = 'lazy';
   img.onerror = fallback; el.append(img);
 }
-function setPortrait(elId, c) { const el = $(elId); if (el && c) { renderPortrait(el, c); el.title = c.name; } }
-function fillPicker(id, selectedId) {
-  const sel = $(id); characters.forEach(c => { const o = document.createElement('option'); o.value = c.id; o.textContent = `${c.name} — ${c.franchise}`; sel.append(o); }); sel.value = selectedId;
-}
-function updateProfiles() { profileCharacterId = $('profileCharacter').value; setPortrait('profilePreview', profileCharacter(profileCharacterId)); }
-function validSetup() {
-  playerName = cleanName($('playerName').value);
-  if (!playerName) { msg('homeMessage', 'Enter your name first.'); return false; }
-  profileCharacterId = $('profileCharacter').value;
-  return true;
-}
 function firebaseReady() {
   return window.GUESSWHO_FIREBASE_CONFIG && window.GUESSWHO_FIREBASE_CONFIG.apiKey &&
     !String(window.GUESSWHO_FIREBASE_CONFIG.apiKey).includes('PASTE_');
 }
 async function connectFirebase() {
-  if (!firebaseReady()) throw new Error('Firebase is not configured yet. Follow the Firebase setup in README.md, then add your project settings to firebase-config.js.');
+  if (!firebaseReady()) throw new Error('Firebase is not configured in firebase-config.js.');
   if (!firebase.apps.length) firebase.initializeApp(window.GUESSWHO_FIREBASE_CONFIG);
   if (!firebase.auth().currentUser) await firebase.auth().signInAnonymously();
   uid = firebase.auth().currentUser.uid;
   return firebase.database();
 }
-function randomCode() {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  let out = ''; for (let i=0;i<6;i++) out += chars[Math.floor(Math.random()*chars.length)];
-  return out;
-}
-function detachListeners() {
-  if (lobbyListener && roomRef) roomRef.child('lobby').off('value', lobbyListener);
-  if (readyListener && roomRef) roomRef.child('ready').off('value', readyListener);
-  if (chatListener && roomRef) roomRef.child('chat').off('child_added', chatListener);
-  if (presenceListener && roomRef) roomRef.child('presence').off('value', presenceListener);
-  if (presenceRef) presenceRef.onDisconnect().cancel();
-  lobbyListener = readyListener = chatListener = presenceListener = null; presenceRef = null;
-}
-async function startMatchmaking() {
-  if (!validSetup()) return;
-  try {
-    const db = await connectFirebase();
-    msg('homeMessage', 'Connecting you to an opponent…');
-    const queueRef = db.ref('matchmaking/waiting');
-    const roomCandidate = randomCode();
-    const lobbyData = {
-      hostUid: uid, hostName: playerName, hostProfile: profileCharacterId,
-      guestUid: null, guestName: null, guestProfile: null,
-      status: 'waiting', createdAt: firebase.database.ServerValue.TIMESTAMP
-    };
+async function enterSharedGame() {
+  const db = await connectFirebase();
+  roomRef = db.ref('rooms/' + GAME_ROOM);
+  const lobbyRef = roomRef.child('lobby');
+  const presenceSnap = await roomRef.child('presence').once('value');
+  const presence = presenceSnap.val() || {};
+  let snap = await lobbyRef.once('value');
+  let lobby = snap.val();
 
-    // Create a private match internally; players never see or enter a room code.
-    const roomResult = await db.ref('rooms/' + roomCandidate + '/lobby')
-      .transaction(current => current === null ? lobbyData : undefined, undefined, false);
-    if (!roomResult.committed) throw new Error('Could not start matchmaking. Please refresh and try again.');
-
-    const queueResult = await queueRef.transaction(current => {
-      if (!current || !current.hostUid || current.hostUid === uid) {
-        return { hostUid: uid, roomCode: roomCandidate, createdAt: firebase.database.ServerValue.TIMESTAMP };
-      }
-      if (current.guestUid) return current;
-      return { ...current, guestUid: uid, guestName: playerName, guestProfile: profileCharacterId };
+  if (!lobby || !lobby.hostUid) {
+    const claim = await lobbyRef.transaction(current => {
+      if (current && current.hostUid) return;
+      return { hostUid: uid, hostName: 'Player 1', hostProfile: 'c001', guestUid: null, guestName: null, guestProfile: null, status: 'playing' };
     }, undefined, false);
-
-    const queue = queueResult.snapshot.val();
-    if (queue && queue.hostUid === uid && queue.guestUid !== uid) {
-      // This player is waiting for the next person.
-      roomCode = roomCandidate;
-      role = 'host';
-      roomRef = db.ref('rooms/' + roomCode);
-      await enterLobby(db);
-      return;
-    }
-
-    if (queue && queue.guestUid === uid && queue.roomCode) {
-      // This player joined the person already waiting.
-      roomCode = queue.roomCode;
-      role = 'guest';
-      roomRef = db.ref('rooms/' + roomCode);
-      const joinResult = await roomRef.child('lobby').transaction(current => {
-        if (!current || current.status !== 'waiting' || current.guestUid) return;
-        current.guestUid = uid;
-        current.guestName = playerName;
-        current.guestProfile = profileCharacterId;
-        current.status = 'choosing';
-        return current;
-      }, undefined, false);
-      if (!joinResult.committed) throw new Error('Matchmaking could not complete. Please refresh and try again.');
-      await queueRef.transaction(current => current && current.guestUid === uid ? null : current, undefined, false);
-      await enterLobby(db);
-      return;
-    }
-
-    throw new Error('Could not find a match. Please refresh and try again.');
-  } catch (e) {
-    console.error(e);
-    msg('homeMessage', e.message || 'Could not connect to an opponent.');
+    if (!claim.committed) throw new Error('The game is already being opened. Refresh the page.');
+    role = 'host';
+  } else if (lobby.hostUid === uid) {
+    role = 'host';
+  } else if (lobby.guestUid === uid) {
+    role = 'guest';
+  } else if (!lobby.guestUid) {
+    const claim = await lobbyRef.transaction(current => {
+      if (!current || current.guestUid || current.hostUid === uid) return;
+      current.guestUid = uid; current.guestName = 'Player 2'; current.guestProfile = 'c001'; current.status = 'playing';
+      return current;
+    }, undefined, false);
+    if (!claim.committed) throw new Error('Both player slots are currently occupied. Refresh in a moment.');
+    role = 'guest';
+  } else {
+    throw new Error('This game already has two players connected. Ask your opponent to use the same game link after the current match ends.');
   }
-}
-function detachListeners() {
-  if (lobbyListener && roomRef) roomRef.child('lobby').off('value', lobbyListener);
-  if (readyListener && roomRef) roomRef.child('ready').off('value', readyListener);
-  if (chatListener && roomRef) roomRef.child('chat').off('child_added', chatListener);
-  if (presenceListener && roomRef) roomRef.child('presence').off('value', presenceListener);
-  if (presenceRef) presenceRef.onDisconnect().cancel();
-  lobbyListener = readyListener = chatListener = presenceListener = null; presenceRef = null;
-}
-async function enterLobby(db) {
-  show('lobby');
-  $('roomCodeDisplay').textContent = 'AUTO-MATCH';
-  $('enterGameBtn').disabled = true;
-  $('copyCodeBtn').hidden = true;
+
   presenceRef = roomRef.child('presence/' + uid);
   await presenceRef.onDisconnect().set(false);
   await presenceRef.set(true);
-  let entering = false;
-  lobbyListener = roomRef.child('lobby').on('value', snap => {
-    if (!snap.exists()) { msg('lobbyStatus','Match no longer exists.'); return; }
-    const l = snap.val();
-    $('hostLobbyName').textContent = l.hostName || 'Player 1';
-    $('guestLobbyName').textContent = l.guestName || 'Waiting for opponent…';
-    setPortrait('hostLobbyPic', profileCharacter(l.hostProfile));
-    if (l.guestProfile) setPortrait('guestLobbyPic', profileCharacter(l.guestProfile));
-    else $('guestLobbyPic').innerHTML = '<span>?</span>';
-    msg('lobbyStatus', l.guestUid ? 'Opponent connected. Loading the game…' : 'Waiting for an opponent to join…');
-    if (l.hostUid && l.guestUid && !entering) {
-      entering = true;
-      setTimeout(() => enterGame(), 250);
+  $('youName').textContent = 'YOU';
+  $('opponentName').textContent = 'OPPONENT';
+  $('opponentOnline').textContent = 'WAITING';
+  $('opponentOnline').classList.add('offline');
+  $('lockBtn').disabled = true; $('snipeBtn').disabled = true;
+  selected = null; locked = false; myEliminated = {};
+  $('lockBtn').textContent = 'Lock in character';
+  msg('readyStatus', 'Choose one secret character. Your opponent cannot see your pick.');
+  renderBoard(); show('game');
+  lobbyListener = lobbyRef.on('value', s => {
+    const l = s.val() || {};
+    opponentUid = role === 'host' ? l.guestUid : l.hostUid;
+    const opponentOnline = !!(opponentUid && (presenceRef && presence[opponentUid]));
+    $('opponentOnline').textContent = opponentUid ? 'CONNECTED' : 'WAITING';
+    $('opponentOnline').classList.toggle('offline', !opponentUid);
+    if (opponentUid) {
+      roomRef.child('presence/' + opponentUid).on('value', onlineSnap => {
+        const online = onlineSnap.val() === true;
+        $('opponentOnline').textContent = online ? 'ONLINE' : 'OFFLINE';
+        $('opponentOnline').classList.toggle('offline', !online);
+      });
     }
   });
+  listenReady(); listenChat(); listenPresence();
 }
-function enterGame() {
-  roomRef.child('lobby').once('value').then(s => {
-    const l=s.val();
-    if (!l || !l.hostUid || !l.guestUid) return;
-    $('youName').textContent = playerName;
-    $('opponentName').textContent = role==='host' ? l.guestName : l.hostName;
-    opponentUid = role==='host' ? l.guestUid : l.hostUid;
-    setPortrait('youPic', profileCharacter(profileCharacterId));
-    setPortrait('opponentPic', profileCharacter(role==='host' ? l.guestProfile : l.hostProfile));
-    $('chatRoomCode').textContent = 'LIVE MATCH';
-    $('lockBtn').disabled = true; $('snipeBtn').disabled = true;
-    selected=null; locked=false; myEliminated={};
-    $('lockBtn').textContent='Lock in character';
-    msg('readyStatus','Choose one secret character. Your opponent cannot see your pick.');
-    renderBoard(); show('game');
-    listenReady(); listenChat(); listenPresence();
-  }).catch(e=>msg('lobbyStatus',e.message));
+function detachListeners() {
+  if (readyListener && roomRef) roomRef.child('ready').off('value', readyListener);
+  if (chatListener && roomRef) roomRef.child('chat').off('child_added', chatListener);
+  if (presenceListener && roomRef) roomRef.child('presence').off('value', presenceListener);
+  if (lobbyListener && roomRef) roomRef.child('lobby').off('value', lobbyListener);
+  if (presenceRef) presenceRef.onDisconnect().cancel();
+  readyListener = chatListener = presenceListener = lobbyListener = null; presenceRef = null;
 }
 function listenReady() {
   readyListener = roomRef.child('ready').on('value', snap => {
     const ready=snap.val()||{};
     const mine=!!ready[uid];
-    const otherReady=!!ready[opponentUid];
+    const otherReady=!!(opponentUid && ready[opponentUid]);
     if (mine && otherReady) msg('readyStatus','Both secret characters are locked. The match is live!');
     else if (mine) msg('readyStatus','Your character is locked. Waiting for your opponent to lock theirs…');
     else msg('readyStatus',otherReady ? 'Your opponent has locked in. Choose your secret character.' : 'Choose one secret character. Your opponent cannot see your pick.');
@@ -175,8 +108,7 @@ function listenReady() {
 }
 function listenPresence() {
   presenceListener = roomRef.child('presence').on('value', snap => {
-    const p=snap.val()||{}, otherUid=role==='host' ? 'guestUid' : 'hostUid';
-    roomRef.child('lobby').once('value').then(l=>{ const other=(l.val()||{})[otherUid]; const online=!!(other && p[other]); $('opponentOnline').textContent=online?'ONLINE':'OFFLINE'; $('opponentOnline').classList.toggle('offline',!online); });
+    const p=snap.val()||{}; if (opponentUid) { const online=!!p[opponentUid]; $('opponentOnline').textContent=online?'ONLINE':'OFFLINE'; $('opponentOnline').classList.toggle('offline',!online); }
   });
 }
 function listenChat() {
@@ -205,7 +137,7 @@ function renderChatMessage(id,m) {
 }
 async function sendChat(text,type='chat',extra={}) {
   const value=text.trim(); if (!value) return;
-  await roomRef.child('chat').push({senderUid:uid,senderName:playerName,text:value,type,createdAt:firebase.database.ServerValue.TIMESTAMP,...extra});
+  await roomRef.child('chat').push({senderUid:uid,senderName:role==='host'?'Player 1':'Player 2',text:value,type,createdAt:firebase.database.ServerValue.TIMESTAMP,...extra});
 }
 async function sendOutcome(targetUid,correct,guessText) {
   await sendChat(correct?'Opponent confirmed the guess.':'Opponent says the guess was incorrect.','outcome',{targetUid,correct});
@@ -255,33 +187,29 @@ function finishResult(won) {
   $('resultText').textContent=won?'Your guess was confirmed by your opponent.':'Your opponent confirmed that your guess was incorrect.';
   $('wonBtn').hidden=true;$('lostBtn').hidden=true;
 }
-async function leaveRoom() {
-  detachListeners();
-  try { if(roomRef && uid) { await roomRef.child('presence/'+uid).remove(); if(role==='host') await roomRef.child('lobby/status').set('closed'); } } catch(e){}
-  roomRef=null;roomCode='';role='';show('home');
-}
+async function leaveRoom() { detachListeners(); show('game'); }
 async function init() {
-  const response=await fetch('./characters.json'); if(!response.ok)throw new Error('Could not load characters.json');
-  characters=await response.json();
-  fillPicker('profileCharacter',profileCharacterId);
-  characters.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=`${c.name} — ${c.franchise}`;$('snipeGuessSelect').append(o);});
-  [...new Set(characters.map(c=>c.franchise))].sort().forEach(f=>{const o=document.createElement('option');o.value=f;o.textContent=f;$('franchiseFilter').append(o);});
-  $('profileCharacter').addEventListener('change',()=>{profileCharacterId=$('profileCharacter').value;setPortrait('profilePreview',profileCharacter(profileCharacterId));});
-  updateProfiles();renderBoard();
-  $('hostBtn').onclick=startMatchmaking;
-  $('showJoinBtn').hidden=true;
-  $('joinPanel').hidden=true;
-  $('enterGameBtn').hidden=true;
-  $('copyCodeBtn').hidden=true;
-  $('leaveRoomBtn').onclick=leaveRoom;
-  $('lockBtn').onclick=lockPick;
-  $('snipeBtn').onclick=snipe;
-  $('searchCharacters').oninput=renderBoard;
-  $('franchiseFilter').onchange=renderBoard;
-  $('resetBoard').onclick=()=>{myEliminated={};renderBoard();msg('gameMessage','Your board has been reset.');};
-  $('sendChatBtn').onclick=()=>{const v=$('chatInput').value;sendChat(v).then(()=>$('chatInput').value='').catch(e=>msg('gameMessage',e.message));};
-  $('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('sendChatBtn').click();});
-  $('wonBtn').onclick=()=>finishResult(true);$('lostBtn').onclick=()=>finishResult(false);
-  $('playAgain').onclick=leaveRoom;
+  const response = await fetch('./characters.json');
+  if (!response.ok) throw new Error('Could not load characters.json');
+  characters = await response.json();
+  characters.forEach(c => {
+    const o = document.createElement('option'); o.value = c.id; o.textContent = c.name + ' — ' + c.franchise;
+    $('snipeGuessSelect').append(o);
+  });
+  [...new Set(characters.map(c => c.franchise))].sort().forEach(f => {
+    const o = document.createElement('option'); o.value = f; o.textContent = f; $('franchiseFilter').append(o);
+  });
+  $('lockBtn').onclick = lockPick;
+  $('snipeBtn').onclick = snipe;
+  $('searchCharacters').oninput = renderBoard;
+  $('franchiseFilter').onchange = renderBoard;
+  $('resetBoard').onclick = () => { myEliminated = {}; renderBoard(); msg('gameMessage', 'Your board has been reset.'); };
+  $('sendChatBtn').onclick = () => { const v = $('chatInput').value; sendChat(v).then(() => $('chatInput').value = '').catch(e => msg('gameMessage', e.message)); };
+  $('chatInput').addEventListener('keydown', e => { if (e.key === 'Enter') $('sendChatBtn').click(); });
+  $('wonBtn').hidden = true; $('lostBtn').hidden = true;
+  $('playAgain').textContent = 'Back to board';
+  $('playAgain').onclick = () => show('game');
+  renderBoard();
+  await enterSharedGame();
 }
-init().catch(err=>{console.error(err);msg('homeMessage','Could not load the character list. Refresh and try again.');});
+init().catch(err => { console.error(err); msg('gameMessage', err.message || 'Could not connect to the game. Refresh and try again.'); });
