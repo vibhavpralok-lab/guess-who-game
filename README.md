@@ -1,6 +1,6 @@
 # Guess Who? — Real-time online multiplayer
 
-This version keeps the 100-character roster and adds online rooms. Firebase Realtime Database synchronizes room membership, readiness, presence and chat. GitHub Pages still hosts the website.
+This version keeps the 100-character roster and uses automatic matchmaking. Firebase Realtime Database synchronizes match membership, readiness, presence and chat. GitHub Pages still hosts the website.
 
 ## Files to upload to GitHub
 
@@ -50,5 +50,5 @@ The Firebase web config is intended to be included in a browser website. Do not 
 - Each player's elimination board is local to that device; eliminated cards are not mirrored to the opponent.
 - The SNIPE result is confirmed by the opponent, not automatically verified by a trusted server.
 - Anonymous Firebase sign-in means no account or password is required. Rooms are intended for two people with the code.
-- Old rooms are not automatically cleaned up. Do not share a room code publicly.
+- Automatic matchmaking uses an internal Firebase match record; players do not need to see or enter any room code.
 - Character portraits are external image URLs. If a host blocks an image, the card shows initials instead.
