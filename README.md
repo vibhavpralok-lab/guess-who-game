@@ -49,3 +49,8 @@ The Firebase web config is intended to be included in a browser website. Do not 
 - Anonymous Firebase sign-in means no account or password is required. Rooms are intended for two people with the code.
 - Automatic matchmaking uses an internal Firebase match record; players do not need to see or enter any room code.
 - Character portraits are external image URLs. If a host blocks an image, the card shows initials instead.
+
+
+## Image credits
+
+- Virat Kohli portrait: Anand Anil, Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [source file](https://commons.wikimedia.org/wiki/File:Virat_Kohli_portrait.jpg).
