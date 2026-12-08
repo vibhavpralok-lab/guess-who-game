@@ -817,5 +817,77 @@
     "portrayedBy": "",
     "imageUrl": "",
     "imageSource": "Anonymous profile icon"
+  },
+  {
+    "id": "c101",
+    "franchise": "Twilight",
+    "name": "Edward Cullen",
+    "imageType": "movie",
+    "portrayedBy": "Robert Pattinson",
+    "imageUrl": "https://abrakadabra.fun/uploads/posts/2022-01/1641292492_14-abrakadabra-fun-p-instagram-edvarda-iz-sumerek-ofitsialnii-39.jpg",
+    "imageSource": "Twilight portrait via Abrakadabra image result."
+  },
+  {
+    "id": "c102",
+    "franchise": "Twilight",
+    "name": "Jacob Black",
+    "imageType": "movie",
+    "portrayedBy": "Taylor Lautner",
+    "imageUrl": "https://i.pinimg.com/736x/98/fb/3d/98fb3d3b8654d11076924dcefd848c6d.jpg",
+    "imageSource": "Twilight portrait via Pinterest image result."
+  },
+  {
+    "id": "c103",
+    "franchise": "Twilight",
+    "name": "Alice Cullen",
+    "imageType": "movie",
+    "portrayedBy": "Ashley Greene",
+    "imageUrl": "https://images.bravo.de/twilight-stars-damals-und-heute-ashley-greene-damalsjpg%2Cid%3D78a5e4ee%2Cb%3Dbravo%2Cw%3D1600%2Crm%3Dsk.jpeg",
+    "imageSource": "Bravo: Ashley Greene as Alice Cullen."
+  },
+  {
+    "id": "c104",
+    "franchise": "10 Things I Hate About You",
+    "name": "Patrick Verona",
+    "imageType": "movie",
+    "portrayedBy": "Heath Ledger",
+    "imageUrl": "https://s3.r29static.com/bin/entry/c15/x%2C80/2150766/image.jpg",
+    "imageSource": "Refinery29: Heath Ledger as Patrick Verona."
+  },
+  {
+    "id": "c105",
+    "franchise": "10 Things I Hate About You",
+    "name": "Kat Stratford",
+    "imageType": "movie",
+    "portrayedBy": "Julia Stiles",
+    "imageUrl": "https://i.pinimg.com/736x/79/07/a1/7907a1cd3fd22e9c35dba39cdee9673e.jpg",
+    "imageSource": "Julia Stiles as Kat Stratford, 10 Things I Hate About You image result."
+  },
+  {
+    "id": "c106",
+    "franchise": "10 Things I Hate About You",
+    "name": "Bianca Stratford",
+    "imageType": "movie",
+    "portrayedBy": "Larisa Oleynik",
+    "imageUrl": "https://i.pinimg.com/736x/53/b1/b0/53b1b058cf81720a3a31eef7e7e243d0.jpg",
+    "imageSource": "Larisa Oleynik as Bianca Stratford, 10 Things I Hate About You image result."
+  },
+  {
+    "id": "c107",
+    "franchise": "Despicable Me",
+    "name": "Gru",
+    "imageType": "movie",
+    "portrayedBy": "Steve Carell (voice)",
+    "imageUrl": "https://akns-images.eonline.com/eol_images/Entire_Site/201363/rs_560x415-130703124141-1024.Gru.mh.070313.jpg?fit=inside%7C900%3Aauto&output-quality=100",
+    "imageSource": "E! Online: Gru promotional still from Despicable Me 2."
+  },
+  {
+    "id": "c108",
+    "franchise": "Despicable Me",
+    "name": "Vector",
+    "imageType": "movie",
+    "portrayedBy": "Jason Segel (voice)",
+    "imageUrl": "https://static.voicedub.ai/models/7fd7bf2d-5da3-4d99-a783-5570b0d801e4/7fd7bf2d-5da3-4d99-a783-5570b0d801e4.webp",
+    "imageSource": "Vector character portrait image result."
   }
 ]
