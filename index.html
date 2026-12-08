@@ -12,7 +12,11 @@
 <header class="topbar"><a class="brand" href="#"><span class="brand-mark">G</span><span>GUESS WHO<span class="brand-sub">CHARACTER SHOWDOWN</span></span></a><div class="top-status"><span class="live-dot"></span> ONLINE 1-V-1</div></header>
 <main>
 <section id="game" class="screen active">
-  <div class="match-head"><div class="match-player"><small>YOU</small><b id="youName">YOU</b></div><div class="versus">V/S</div><div class="match-player right"><small>OPPONENT</small><b id="opponentName">OPPONENT</b><span id="opponentOnline" class="online-label offline">WAITING</span></div></div>
+  <div class="match-head">
+    <div class="match-player"><small>YOU</small><b id="youName">YOU</b></div>
+    <div class="versus">V/S</div>
+    <div class="match-player right"><small>OPPONENT</small><b id="opponentName">OPPONENT</b><span id="opponentOnline" class="online-label offline">WAITING</span></div>
+  </div>
   <div class="game-toolbar"><div><div class="eyebrow">CHARACTER BOARD</div><h2>Find your <em>opponent.</em></h2></div><div class="toolbar-count"><b id="remainingCount">100</b><small>IN PLAY</small></div></div>
   <div id="pickPanel" class="pick-panel"><span>Choose your secret character, then lock it in.</span><button id="lockBtn" class="btn btn-gold" disabled>Lock in character</button></div>
   <p id="readyStatus" class="message">Choose your secret character. Your opponent cannot see your pick.</p>
@@ -24,6 +28,8 @@
     <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
     <div class="chat-compose"><input id="chatInput" maxlength="240" placeholder="Ask a question or answer…"><button id="sendChatBtn" class="btn btn-gold">Send</button></div>
   </section>
+  <p id="gameMessage" class="message" aria-live="polite"></p>
+</section>
 <section id="result" class="screen result-screen"><div class="eyebrow">MATCH UPDATE</div><div class="result-icon">✦</div><h1 id="resultTitle">SNIPE</h1><p id="resultText" class="muted"></p><div class="home-actions" style="max-width:420px;margin:24px auto"><button id="wonBtn" class="btn btn-gold">I guessed correctly</button><button id="lostBtn" class="btn btn-outline">I missed</button></div><button id="playAgain" class="btn btn-outline">Back to board</button></section>
 </main>
 <footer><span>GUESS WHO?</span><span>100 CHARACTERS · LIVE 1-V-1</span></footer>
