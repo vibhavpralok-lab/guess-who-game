@@ -7,7 +7,7 @@ const $ = id => document.getElementById(id);
 const show = id => { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); if ($(id)) $(id).classList.add('active'); };
 const msg = (id, t) => { if ($(id)) $(id).textContent = t; };
 function profileCharacter(id) { return characters.find(c => c.id === id) || characters[0]; }
-function initials(c) { return c.name.split(/\\s+/).map(x => x[0]).slice(0, 2).join('').toUpperCase(); }
+function initials(c) { return c.name.split(/\s+/).map(x => x[0]).slice(0, 2).join('').toUpperCase(); }
 function renderPortrait(el, c, card = false) {
   if (!el || !c) return;
   el.replaceChildren();
@@ -32,61 +32,45 @@ async function enterSharedGame() {
   const db = await connectFirebase();
   roomRef = db.ref('rooms/' + GAME_ROOM);
   const lobbyRef = roomRef.child('lobby');
-  const presenceSnap = await roomRef.child('presence').once('value');
-  const presence = presenceSnap.val() || {};
-  let snap = await lobbyRef.once('value');
-  let lobby = snap.val();
-
-  if (!lobby || !lobby.hostUid) {
-    const claim = await lobbyRef.transaction(current => {
-      if (current && current.hostUid) return;
+  const claim = await lobbyRef.transaction(current => {
+    if (!current || !current.hostUid) {
       return { hostUid: uid, hostName: 'Player 1', hostProfile: 'c001', guestUid: null, guestName: null, guestProfile: null, status: 'playing' };
-    }, undefined, false);
-    if (!claim.committed) throw new Error('The game is already being opened. Refresh the page.');
-    role = 'host';
-  } else if (lobby.hostUid === uid) {
-    role = 'host';
-  } else if (lobby.guestUid === uid) {
-    role = 'guest';
-  } else if (!lobby.guestUid) {
-    const claim = await lobbyRef.transaction(current => {
-      if (!current || current.guestUid || current.hostUid === uid) return;
-      current.guestUid = uid; current.guestName = 'Player 2'; current.guestProfile = 'c001'; current.status = 'playing';
-      return current;
-    }, undefined, false);
-    if (!claim.committed) throw new Error('Both player slots are currently occupied. Refresh in a moment.');
-    role = 'guest';
-  } else {
-    throw new Error('This game already has two players connected. Ask your opponent to use the same game link after the current match ends.');
-  }
+    }
+    if (current.hostUid === uid || current.guestUid === uid) return current;
+    if (!current.guestUid) {
+      return { ...current, guestUid: uid, guestName: 'Player 2', guestProfile: 'c001', status: 'playing' };
+    }
+    return;
+  }, undefined, false);
+  if (!claim.committed) throw new Error('This shared game already has two players. Both players should open the same game link.');
+  const lobby = claim.snapshot.val();
+  role = lobby.hostUid === uid ? 'host' : 'guest';
+  opponentUid = role === 'host' ? lobby.guestUid : lobby.hostUid;
 
   presenceRef = roomRef.child('presence/' + uid);
   await presenceRef.onDisconnect().set(false);
   await presenceRef.set(true);
   $('youName').textContent = 'YOU';
   $('opponentName').textContent = 'OPPONENT';
-  $('opponentOnline').textContent = 'WAITING';
-  $('opponentOnline').classList.add('offline');
+  $('opponentOnline').textContent = opponentUid ? 'CONNECTING' : 'WAITING';
+  $('opponentOnline').classList.toggle('offline', !opponentUid);
   $('lockBtn').disabled = true; $('snipeBtn').disabled = true;
   selected = null; locked = false; myEliminated = {};
   $('lockBtn').textContent = 'Lock in character';
   msg('readyStatus', 'Choose one secret character. Your opponent cannot see your pick.');
   renderBoard(); show('game');
-  lobbyListener = lobbyRef.on('value', s => {
-    const l = s.val() || {};
-    opponentUid = role === 'host' ? l.guestUid : l.hostUid;
-    const opponentOnline = !!(opponentUid && (presenceRef && presence[opponentUid]));
-    $('opponentOnline').textContent = opponentUid ? 'CONNECTED' : 'WAITING';
-    $('opponentOnline').classList.toggle('offline', !opponentUid);
-    if (opponentUid) {
-      roomRef.child('presence/' + opponentUid).on('value', onlineSnap => {
-        const online = onlineSnap.val() === true;
-        $('opponentOnline').textContent = online ? 'ONLINE' : 'OFFLINE';
-        $('opponentOnline').classList.toggle('offline', !online);
-      });
-    }
+
+  lobbyListener = lobbyRef.on('value', snap => {
+    const current = snap.val() || {};
+    opponentUid = role === 'host' ? current.guestUid : current.hostUid;
+    roomRef.child('presence').once('value').then(presenceSnap => updateOpponentStatus(presenceSnap.val() || {}));
   });
   listenReady(); listenChat(); listenPresence();
+}
+function updateOpponentStatus(presence) {
+  const online = !!(opponentUid && presence[opponentUid]);
+  $('opponentOnline').textContent = online ? 'ONLINE' : (opponentUid ? 'OFFLINE' : 'WAITING');
+  $('opponentOnline').classList.toggle('offline', !online);
 }
 function detachListeners() {
   if (readyListener && roomRef) roomRef.child('ready').off('value', readyListener);
@@ -108,7 +92,7 @@ function listenReady() {
 }
 function listenPresence() {
   presenceListener = roomRef.child('presence').on('value', snap => {
-    const p=snap.val()||{}; if (opponentUid) { const online=!!p[opponentUid]; $('opponentOnline').textContent=online?'ONLINE':'OFFLINE'; $('opponentOnline').classList.toggle('offline',!online); }
+    updateOpponentStatus(snap.val() || {});
   });
 }
 function listenChat() {
