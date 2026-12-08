@@ -1,6 +1,6 @@
 # Guess Who? — Real-time online multiplayer
 
-This version keeps the 100-character roster and uses automatic matchmaking. Firebase Realtime Database synchronizes match membership, readiness, presence and chat. GitHub Pages still hosts the website.
+This version opens directly to the 100-character Guess Who board. Players are assigned to a shared live match in the background; no names, profile pictures, room codes, lobby, or manual joining are shown.
 
 ## Files to upload to GitHub
 
