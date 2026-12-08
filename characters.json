@@ -639,42 +639,6 @@
     "imageSource": "External image source; see imageUrl"
   },
   {
-    "id": "c072",
-    "franchise": "Vikings",
-    "name": "Lagertha",
-    "imageType": "tv",
-    "portrayedBy": "Katheryn Winnick",
-    "imageUrl": "https://i.pinimg.com/736x/4f/53/d1/4f53d166f64d6f87fc737845b91db497.jpg",
-    "imageSource": "External image source; see imageUrl"
-  },
-  {
-    "id": "c073",
-    "franchise": "Vikings",
-    "name": "Floki",
-    "imageType": "tv",
-    "portrayedBy": "Gustaf Skarsgård",
-    "imageUrl": "https://images6.alphacoders.com/506/thumb-1920-506571.jpg",
-    "imageSource": "Wallpaper Abyss / Alpha Coders: Floki (Vikings), discovered by TorinoGT; marked free for private, personal use (https://wall.alphacoders.com/big.php?i=506571)"
-  },
-  {
-    "id": "c074",
-    "franchise": "Vikings",
-    "name": "Ivar the Boneless",
-    "imageType": "tv",
-    "portrayedBy": "Alex Høgh Andersen",
-    "imageUrl": "https://i.pinimg.com/originals/d3/58/4f/d3584f1ee2f805277a2796aba5c13427.jpg",
-    "imageSource": "External image source; see imageUrl"
-  },
-  {
-    "id": "c075",
-    "franchise": "Vikings",
-    "name": "Bjorn Ironside",
-    "imageType": "tv",
-    "portrayedBy": "Alexander Ludwig",
-    "imageUrl": "https://images.everyeye.it/img-notizie/vikings-chi-bjorn-fiancodiferro-vera-storia-figlio-ragnar-lothbrok-v3-474829.jpg",
-    "imageSource": "External image source; see imageUrl"
-  },
-  {
     "id": "c076",
     "franchise": "Peaky Blinders",
     "name": "Thomas Shelby",
