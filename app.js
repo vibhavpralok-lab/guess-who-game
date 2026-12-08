@@ -173,7 +173,7 @@ function finishResult(won) {
 }
 async function leaveRoom() { detachListeners(); show('game'); }
 async function init() {
-  const response = await fetch('./characters.json?v=20261208');
+  const response = await fetch('./characters.json?v=20261208-2', { cache: 'no-store' });
   if (!response.ok) throw new Error('Could not load characters.json');
   characters = await response.json();
   characters.forEach(c => {
