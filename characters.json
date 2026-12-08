@@ -812,11 +812,11 @@
   {
     "id": "c100",
     "franchise": "Custom",
-    "name": "Mrs.11711",
+    "name": "Mrs.11-7-11",
     "imageType": "anonymous",
     "portrayedBy": "",
-    "imageUrl": "",
-    "imageSource": "Anonymous profile icon"
+    "imageUrl": "./images/mrs-11-7-11.png",
+    "imageSource": "User-provided custom crown and 11-7-11 emblem"
   },
   {
     "id": "c101",
