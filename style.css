@@ -48,3 +48,8 @@
  .chat-compose{flex-direction:column}
  .chat-compose .btn{width:100%}
 }
+
+/* Direct-to-board layout: no profile, identity or lobby screens */
+.match-head{align-items:center}
+.match-player{min-width:120px;padding:12px 22px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.match-player .online-label{font-size:9px}
