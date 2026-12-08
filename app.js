@@ -11,8 +11,7 @@ function initials(c) { return c.name.split(/\s+/).map(x => x[0]).slice(0, 2).joi
 function renderPortrait(el, c, card = false) {
   if (!el || !c) return;
   el.replaceChildren();
-  if (c.imageType === 'anonymous') { const icon = document.createElement('span'); icon.textContent = '♙'; el.append(icon); return; }
-  const fallback = () => { const f = document.createElement(card ? 'div' : 'span'); f.className = card ? 'portrait-placeholder' : 'portrait-fallback'; f.textContent = initials(c); el.replaceChildren(f); };
+  const fallback = () => { const f = document.createElement(card ? 'div' : 'span'); f.className = card ? 'portrait-placeholder' : 'portrait-fallback'; f.textContent = c.imageType === 'anonymous' ? '♙' : initials(c); el.replaceChildren(f); };
   if (!c.imageUrl) return fallback();
   const img = document.createElement('img'); img.src = c.imageUrl; img.alt = c.name; img.loading = 'lazy';
   img.onerror = fallback; el.append(img);
@@ -173,7 +172,7 @@ function finishResult(won) {
 }
 async function leaveRoom() { detachListeners(); show('game'); }
 async function init() {
-  const response = await fetch('./characters.json?v=20261208-100', { cache: 'no-store' });
+  const response = await fetch('./characters.json?v=20261208-mrs-image-fix', { cache: 'no-store' });
   if (!response.ok) throw new Error('Could not load characters.json');
   characters = await response.json();
   characters.forEach(c => {
