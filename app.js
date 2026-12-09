@@ -161,11 +161,9 @@ async function lockPick() {
   $('lockBtn').disabled = true;
   $('lockBtn').textContent = 'Locking…';
   try {
-    // Commit the private pick and ready flag together so the UI cannot report a partial lock.
-    await roomRef.update({
-      ['private/' + uid + '/secretCharacter']: pick,
-      ['ready/' + uid]: true
-    });
+    // Write directly to the two paths that have per-player Firebase permissions.
+    await roomRef.child('private/' + uid + '/secretCharacter').set(pick);
+    await roomRef.child('ready/' + uid).set(true);
     locked = true;
     $('lockBtn').disabled = true;
     $('lockBtn').textContent = 'Character locked';
@@ -175,7 +173,7 @@ async function lockPick() {
   } catch (e) {
     $('lockBtn').disabled = false;
     $('lockBtn').textContent = 'Lock in character';
-    msg('gameMessage', 'Your character was NOT locked. Firebase error: ' + (e && e.message ? e.message : String(e)));
+    console.error('Character lock failed:', e); msg('gameMessage', 'NOT LOCKED — Firebase rejected the save: ' + (e && e.code ? e.code + ' — ' : '') + (e && e.message ? e.message : String(e)));
   }
 }
 async function snipe() {
