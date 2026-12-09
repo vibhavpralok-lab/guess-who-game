@@ -35,11 +35,11 @@ async function enterSharedGame() {
   const presenceSnap = await roomRef.child('presence').once('value');
   const presence = presenceSnap.val() || {};
   const claim = await lobbyRef.transaction(current => {
-    if (!current || !current.hostUid || (current.hostUid !== uid && !presence[current.hostUid])) {
+    if (!current || !current.hostUid || (current.hostUid !== uid && presence[current.hostUid] === false)) {
       return { hostUid: uid, hostName: 'Player 1', hostProfile: 'c001', guestUid: null, guestName: null, guestProfile: null, status: 'playing' };
     }
     if (current.hostUid === uid || current.guestUid === uid) return current;
-    if (!current.guestUid || !presence[current.guestUid]) {
+    if (!current.guestUid || presence[current.guestUid] === false) {
       return { ...current, guestUid: uid, guestName: 'Player 2', guestProfile: 'c001', status: 'playing' };
     }
     return;
