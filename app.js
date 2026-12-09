@@ -1,6 +1,6 @@
 let characters = [];
 let selected = null, locked = false, myEliminated = {};
-let uid = '', role = '', opponentUid = '';
+let uid = '', role = '', opponentUid = '', connected = false;
 let roomRef = null, readyListener = null, chatListener = null, presenceListener = null, presenceRef = null, lobbyListener = null;
 const GAME_ROOM = 'shared-match';
 const $ = id => document.getElementById(id);
@@ -31,17 +31,20 @@ async function enterSharedGame() {
   const db = await connectFirebase();
   roomRef = db.ref('rooms/' + GAME_ROOM);
   const lobbyRef = roomRef.child('lobby');
+  // Reclaim abandoned seats so an old anonymous session cannot permanently fill the room.
+  const presenceSnap = await roomRef.child('presence').once('value');
+  const presence = presenceSnap.val() || {};
   const claim = await lobbyRef.transaction(current => {
-    if (!current || !current.hostUid) {
+    if (!current || !current.hostUid || (current.hostUid !== uid && !presence[current.hostUid])) {
       return { hostUid: uid, hostName: 'Player 1', hostProfile: 'c001', guestUid: null, guestName: null, guestProfile: null, status: 'playing' };
     }
     if (current.hostUid === uid || current.guestUid === uid) return current;
-    if (!current.guestUid) {
+    if (!current.guestUid || !presence[current.guestUid]) {
       return { ...current, guestUid: uid, guestName: 'Player 2', guestProfile: 'c001', status: 'playing' };
     }
     return;
   }, undefined, false);
-  if (!claim.committed) throw new Error('This shared game already has two players. Both players should open the same game link.');
+  if (!claim.committed) throw new Error('Both player slots are currently occupied. Ask the other player to leave the game, then refresh.');
   const lobby = claim.snapshot.val();
   role = lobby.hostUid === uid ? 'host' : 'guest';
   opponentUid = role === 'host' ? lobby.guestUid : lobby.hostUid;
@@ -49,6 +52,7 @@ async function enterSharedGame() {
   presenceRef = roomRef.child('presence/' + uid);
   await presenceRef.onDisconnect().set(false);
   await presenceRef.set(true);
+  connected = true;
   $('youName').textContent = 'YOU';
   $('opponentName').textContent = 'OPPONENT';
   $('opponentOnline').textContent = opponentUid ? 'CONNECTING' : 'WAITING';
@@ -148,14 +152,31 @@ function renderBoard() {
   $('remainingCount').textContent=characters.filter(c=>!myEliminated[c.id]).length;
 }
 async function lockPick() {
-  if(!selected||locked)return;
+  if (!connected || !roomRef) {
+    msg('gameMessage', 'You are not connected to the live match yet. Refresh the page and wait for the connection before choosing.');
+    return;
+  }
+  if (!selected || locked) return;
+  const pick = selected;
+  $('lockBtn').disabled = true;
+  $('lockBtn').textContent = 'Locking…';
   try {
-    await roomRef.child('private/'+uid+'/secretCharacter').set(selected);
-    await roomRef.child('ready/'+uid).set(true);
-    locked=true;$('lockBtn').disabled=true;$('lockBtn').textContent='Character locked';
-    msg('gameMessage','Your secret character is locked. Your opponent cannot see it. Click cards to eliminate or restore them.');
-    $('snipeBtn').disabled=false;renderBoard();
-  } catch(e) { msg('gameMessage','Could not lock your character: '+e.message); }
+    // Commit the private pick and ready flag together so the UI cannot report a partial lock.
+    await roomRef.update({
+      ['private/' + uid + '/secretCharacter']: pick,
+      ['ready/' + uid]: true
+    });
+    locked = true;
+    $('lockBtn').disabled = true;
+    $('lockBtn').textContent = 'Character locked';
+    msg('gameMessage', 'Your secret character is locked. Your opponent cannot see it. Click cards to eliminate or restore them.');
+    $('snipeBtn').disabled = false;
+    renderBoard();
+  } catch (e) {
+    $('lockBtn').disabled = false;
+    $('lockBtn').textContent = 'Lock in character';
+    msg('gameMessage', 'Your character was NOT locked. Firebase error: ' + (e && e.message ? e.message : String(e)));
+  }
 }
 async function snipe() {
   const guessId=$('snipeGuessSelect').value;
@@ -195,4 +216,10 @@ async function init() {
   renderBoard();
   await enterSharedGame();
 }
-init().catch(err => { console.error(err); msg('gameMessage', err.message || 'Could not connect to the game. Refresh and try again.'); });
+init().catch(err => {
+  connected = false;
+  console.error(err);
+  $('lockBtn').disabled = true;
+  $('snipeBtn').disabled = true;
+  msg('gameMessage', 'LIVE MATCH CONNECTION FAILED — ' + (err.message || 'Refresh and try again.'));
+});
