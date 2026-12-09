@@ -6,7 +6,7 @@
       "$code": {
         "lobby": {
           ".read": "auth != null",
-          ".write": "auth != null && ((!data.exists() && newData.child('hostUid').val() == auth.uid) || data.child('hostUid').val() == auth.uid || (data.child('guestUid').val() == null && newData.child('guestUid').val() == auth.uid && newData.child('hostUid').val() == data.child('hostUid').val()))"
+          ".write": "auth != null && ((!data.exists() && newData.child('hostUid').val() == auth.uid) || data.child('hostUid').val() == auth.uid || (newData.child('hostUid').val() == auth.uid && root.child('rooms').child($code).child('presence').child(data.child('hostUid').val()).val() == false) || (data.child('guestUid').val() == null && newData.child('guestUid').val() == auth.uid && newData.child('hostUid').val() == data.child('hostUid').val()) || (newData.child('guestUid').val() == auth.uid && root.child('rooms').child($code).child('presence').child(data.child('guestUid').val()).val() == false && newData.child('hostUid').val() == data.child('hostUid').val()))"
         },
         "private": {
           "$uid": {
