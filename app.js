@@ -153,7 +153,11 @@ function renderBoard() {
 }
 async function lockPick() {
   if (!connected || !roomRef) {
-    msg('gameMessage', 'You are not connected to the live match yet. Refresh the page and wait for the connection before choosing.');
+    const explanation = 'NOT CONNECTED — the live match did not finish connecting. Refresh the page; if this remains, send me the exact message shown here.';
+    msg('readyStatus', explanation);
+    msg('gameMessage', explanation);
+    $('lockBtn').textContent = 'Not connected';
+    console.error('Lock blocked: connected=', connected, 'roomRef=', !!roomRef);
     return;
   }
   if (!selected || locked) return;
@@ -167,13 +171,17 @@ async function lockPick() {
     locked = true;
     $('lockBtn').disabled = true;
     $('lockBtn').textContent = 'Character locked';
+    msg('readyStatus', 'CHARACTER LOCKED — waiting for your opponent.');
     msg('gameMessage', 'Your secret character is locked. Your opponent cannot see it. Click cards to eliminate or restore them.');
     $('snipeBtn').disabled = false;
     renderBoard();
   } catch (e) {
     $('lockBtn').disabled = false;
     $('lockBtn').textContent = 'Lock in character';
-    console.error('Character lock failed:', e); msg('gameMessage', 'NOT LOCKED — Firebase rejected the save: ' + (e && e.code ? e.code + ' — ' : '') + (e && e.message ? e.message : String(e)));
+    const errorText = 'NOT LOCKED — ' + (e && e.code ? e.code + ' — ' : '') + (e && e.message ? e.message : String(e));
+    console.error('Character lock failed:', e);
+    msg('readyStatus', errorText);
+    msg('gameMessage', errorText);
   }
 }
 async function snipe() {
@@ -219,5 +227,7 @@ init().catch(err => {
   console.error(err);
   $('lockBtn').disabled = true;
   $('snipeBtn').disabled = true;
-  msg('gameMessage', 'LIVE MATCH CONNECTION FAILED — ' + (err.message || 'Refresh and try again.'));
+  const connectionError = 'LIVE MATCH CONNECTION FAILED — ' + (err.message || 'Refresh and try again.');
+  msg('readyStatus', connectionError);
+  msg('gameMessage', connectionError);
 });
